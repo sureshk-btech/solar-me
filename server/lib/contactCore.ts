@@ -114,29 +114,51 @@ function createResendSender(apiKey: string): MailSender {
   };
 }
 
+function cleanEnv(value: string | undefined): string {
+  const trimmed = (value ?? '').trim();
+  if (
+    (trimmed.startsWith('"') && trimmed.endsWith('"')) ||
+    (trimmed.startsWith("'") && trimmed.endsWith("'"))
+  ) {
+    return trimmed.slice(1, -1).trim();
+  }
+  return trimmed;
+}
+
 export function getActiveEmailProvider(config: ContactTransportConfig = {}): {
   provider: 'custom' | 'gmail' | 'resend' | 'none';
   configured: boolean;
+  checks: {
+    GMAIL_USER: boolean;
+    GMAIL_APP_PASSWORD: boolean;
+    CONTACT_EMAIL: boolean;
+    RESEND_API_KEY: boolean;
+  };
 } {
-  const gmailUser = (config.gmailUser ?? process.env.GMAIL_USER ?? '').trim();
-  const gmailAppPassword = (
-    config.gmailAppPassword ??
-    process.env.GMAIL_APP_PASSWORD ??
-    ''
-  ).trim();
-  const resendApiKey = (config.resendApiKey ?? process.env.RESEND_API_KEY ?? '').trim();
-  const contactEmail = (config.contactEmail ?? process.env.CONTACT_EMAIL ?? '').trim();
+  const gmailUser = cleanEnv(config.gmailUser ?? process.env.GMAIL_USER);
+  const gmailAppPassword = cleanEnv(
+    config.gmailAppPassword ?? process.env.GMAIL_APP_PASSWORD,
+  );
+  const resendApiKey = cleanEnv(config.resendApiKey ?? process.env.RESEND_API_KEY);
+  const contactEmail = cleanEnv(config.contactEmail ?? process.env.CONTACT_EMAIL);
+
+  const checks = {
+    GMAIL_USER: Boolean(gmailUser),
+    GMAIL_APP_PASSWORD: Boolean(gmailAppPassword),
+    CONTACT_EMAIL: Boolean(contactEmail),
+    RESEND_API_KEY: Boolean(resendApiKey),
+  };
 
   if (config.mailSender && (contactEmail || gmailUser)) {
-    return { provider: 'custom', configured: true };
+    return { provider: 'custom', configured: true, checks };
   }
   if (gmailUser && gmailAppPassword) {
-    return { provider: 'gmail', configured: true };
+    return { provider: 'gmail', configured: true, checks };
   }
   if (resendApiKey && contactEmail) {
-    return { provider: 'resend', configured: true };
+    return { provider: 'resend', configured: true, checks };
   }
-  return { provider: 'none', configured: false };
+  return { provider: 'none', configured: false, checks };
 }
 
 export async function processContactSubmission(
@@ -182,21 +204,16 @@ export async function processContactSubmission(
     };
   }
 
-  const gmailUser = (config.gmailUser ?? process.env.GMAIL_USER ?? '').trim();
-  const gmailAppPassword = (
-    config.gmailAppPassword ??
-    process.env.GMAIL_APP_PASSWORD ??
-    ''
-  ).trim();
-  const resendApiKey = (config.resendApiKey ?? process.env.RESEND_API_KEY ?? '').trim();
-  const contactEmail = (
-    config.contactEmail ??
-    process.env.CONTACT_EMAIL ??
-    gmailUser
-  ).trim();
+  const gmailUser = cleanEnv(config.gmailUser ?? process.env.GMAIL_USER);
+  const gmailAppPassword = cleanEnv(
+    config.gmailAppPassword ?? process.env.GMAIL_APP_PASSWORD,
+  );
+  const resendApiKey = cleanEnv(config.resendApiKey ?? process.env.RESEND_API_KEY);
+  const contactEmail =
+    cleanEnv(config.contactEmail ?? process.env.CONTACT_EMAIL) || gmailUser;
 
   let sender: MailSender | null = null;
-  let fromEmail = (config.fromEmail ?? process.env.FROM_EMAIL ?? '').trim();
+  let fromEmail = cleanEnv(config.fromEmail ?? process.env.FROM_EMAIL);
 
   if (config.mailSender) {
     sender = config.mailSender;

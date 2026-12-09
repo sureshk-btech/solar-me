@@ -13,7 +13,7 @@ describe('ORBIT Contact API (/api/contact)', () => {
         resendApiKey: '',
         contactEmail: '',
       }),
-    ).toEqual({ provider: 'gmail', configured: true });
+    ).toMatchObject({ provider: 'gmail', configured: true });
 
     expect(
       getActiveEmailProvider({
@@ -22,7 +22,7 @@ describe('ORBIT Contact API (/api/contact)', () => {
         resendApiKey: 're_test_123',
         contactEmail: 'btechsureshkumar@gmail.com',
       }),
-    ).toEqual({ provider: 'resend', configured: true });
+    ).toMatchObject({ provider: 'resend', configured: true });
 
     expect(
       getActiveEmailProvider({
@@ -31,7 +31,7 @@ describe('ORBIT Contact API (/api/contact)', () => {
         resendApiKey: '',
         contactEmail: '',
       }),
-    ).toEqual({ provider: 'none', configured: false });
+    ).toMatchObject({ provider: 'none', configured: false });
   });
 
   it('responds to /api/health', async () => {
