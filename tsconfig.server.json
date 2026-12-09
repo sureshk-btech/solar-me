@@ -14,6 +14,6 @@
     "noUnusedLocals": true,
     "noUnusedParameters": true
   },
-  "include": ["server/**/*.ts", "api/**/*.ts"],
+  "include": ["server/**/*.ts", "api/**/*.ts", "netlify/functions/**/*.mts"],
   "exclude": ["server/**/*.test.ts"]
 }

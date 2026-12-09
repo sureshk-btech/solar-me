@@ -87,6 +87,24 @@ npm run dev
 
 ---
 
+## Deploying to Netlify
+
+This repository includes `netlify.toml` and native Netlify Functions v2 (`netlify/functions/contact.mts` and `netlify/functions/health.mts`) wired to `/api/contact` (with built-in IP rate limiting) and `/api/health`.
+
+1. Connect `https://github.com/sureshk-btech/solar-me` in [Netlify](https://app.netlify.com/) (build command `npm run build` and publish directory `dist` are auto-configured via `netlify.toml`).
+2. Add **Environment Variables** in **Site Configuration → Environment Variables** (scope: **Functions**):
+   - **Option A — Gmail SMTP (Recommended):**
+     - `GMAIL_USER` = `btechsureshkumar@gmail.com`
+     - `GMAIL_APP_PASSWORD` = `<your 16-character Google App Password>`
+     - `CONTACT_EMAIL` = `btechsureshkumar@gmail.com`
+   - **Option B — Resend API Key (Fallback):**
+     - `RESEND_API_KEY` = `<your Resend API key>`
+     - `CONTACT_EMAIL` = `btechsureshkumar@gmail.com`
+     - `FROM_EMAIL` = `Suresh Kumar Portfolio <onboarding@resend.dev>`
+3. Deploy, then open `https://<your-site>.netlify.app/api/health` to confirm `"emailConfigured": true` and `"provider": "gmail"`.
+
+---
+
 ## Deploying to Vercel
 
 This repository includes native Vercel Serverless Functions (`api/contact.ts`, `api/health.ts`) and `vercel.json` so both the 3D portfolio and `/api/contact` deploy together automatically.
