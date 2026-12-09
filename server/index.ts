@@ -2,6 +2,7 @@ import 'dotenv/config';
 import cors from 'cors';
 import express from 'express';
 import helmet from 'helmet';
+import { getActiveEmailProvider } from './lib/contactCore.ts';
 import { createContactRouter, type ContactRouterConfig } from './routes/contact.ts';
 
 export function createApp(contactConfig?: ContactRouterConfig) {
@@ -21,10 +22,12 @@ export function createApp(contactConfig?: ContactRouterConfig) {
   app.use(express.json({ limit: '16kb' }));
 
   app.get('/api/health', (_req, res) => {
+    const status = getActiveEmailProvider(contactConfig);
     res.json({
       ok: true,
       service: 'orbit-contact-api',
-      emailConfigured: Boolean(process.env.RESEND_API_KEY && process.env.CONTACT_EMAIL),
+      emailConfigured: status.configured,
+      provider: status.provider,
     });
   });
 

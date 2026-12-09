@@ -2,9 +2,38 @@
 import request from 'supertest';
 import { describe, expect, it, vi } from 'vitest';
 import { createApp } from '../index.ts';
-import type { MailSender } from './contact.ts';
+import { getActiveEmailProvider, type MailSender } from '../lib/contactCore.ts';
 
 describe('ORBIT Contact API (/api/contact)', () => {
+  it('detects Gmail SMTP or Resend provider priority accurately', () => {
+    expect(
+      getActiveEmailProvider({
+        gmailUser: 'btechsureshkumar@gmail.com',
+        gmailAppPassword: 'abcd efgh ijkl mnop',
+        resendApiKey: '',
+        contactEmail: '',
+      }),
+    ).toEqual({ provider: 'gmail', configured: true });
+
+    expect(
+      getActiveEmailProvider({
+        gmailUser: '',
+        gmailAppPassword: '',
+        resendApiKey: 're_test_123',
+        contactEmail: 'btechsureshkumar@gmail.com',
+      }),
+    ).toEqual({ provider: 'resend', configured: true });
+
+    expect(
+      getActiveEmailProvider({
+        gmailUser: '',
+        gmailAppPassword: '',
+        resendApiKey: '',
+        contactEmail: '',
+      }),
+    ).toEqual({ provider: 'none', configured: false });
+  });
+
   it('responds to /api/health', async () => {
     const app = createApp();
     const res = await request(app).get('/api/health');
@@ -51,6 +80,8 @@ describe('ORBIT Contact API (/api/contact)', () => {
 
   it('returns 503 when email credentials are not configured (never fakes success)', async () => {
     const app = createApp({
+      gmailUser: '',
+      gmailAppPassword: '',
       resendApiKey: '',
       contactEmail: '',
     });

@@ -87,17 +87,31 @@ npm run dev
 
 ---
 
+## Deploying to Vercel
+
+This repository includes native Vercel Serverless Functions (`api/contact.ts`, `api/health.ts`) and `vercel.json` so both the 3D portfolio and `/api/contact` deploy together automatically.
+
+1. Import `https://github.com/sureshk-btech/solar-me` into [Vercel](https://vercel.com/new) (Framework Preset: **Vite**).
+2. Add **Environment Variables** in **Vercel Project Settings → Environment Variables**:
+   - **Option A — Gmail SMTP (Recommended, free & no domain verification needed):**
+     1. Enable 2-Step Verification on `btechsureshkumar@gmail.com` and create an App Password at https://myaccount.google.com/apppasswords.
+     2. Add:
+        - `GMAIL_USER` = `btechsureshkumar@gmail.com`
+        - `GMAIL_APP_PASSWORD` = `<your 16-character Google App Password>`
+        - `CONTACT_EMAIL` = `btechsureshkumar@gmail.com`
+   - **Option B — Resend API Key (Fallback):**
+     - `RESEND_API_KEY` = `<your Resend API key>`
+     - `CONTACT_EMAIL` = `btechsureshkumar@gmail.com`
+     - `FROM_EMAIL` = `Suresh Kumar Portfolio <onboarding@resend.dev>`
+3. Deploy, then verify `https://<your-domain>.vercel.app/api/health` returns `"emailConfigured": true` and `"provider": "gmail"` (or `"resend"`).
+
+---
+
 ## Configuration
 
-1. **Email Delivery (`.env`)** — Copy `.env.example` to `.env` and set:
-   ```env
-   RESEND_API_KEY=your_resend_api_key
-   CONTACT_EMAIL=you@example.com
-   FROM_EMAIL="Portfolio <onboarding@resend.dev>"
-   ```
-   *(Never commit `.env` — it is excluded by `.gitignore`.)*
+1. **Local Email Delivery (`.env`)** — Copy `.env.example` to `.env` and populate either `GMAIL_USER` + `GMAIL_APP_PASSWORD` or `RESEND_API_KEY` + `CONTACT_EMAIL`. *(Never commit `.env` — it is excluded by `.gitignore`.)*
 2. **Education (`src/data/education.json`)** — Populate `degree`, `institution`, and `graduationYear` to display your Education block on Jupiter (hidden automatically while empty).
-3. **Social Profiles (`src/data/social.json`)** — Add valid `https://` or `mailto:` URLs; Neptune automatically renders only configured valid links.
+3. **Social Profiles (`src/data/social.json`)** — Add valid `https://` or `mailto:` URLs; Neptune automatically renders only configured valid links (`btechsureshkumar@gmail.com` is already wired).
 
 ---
 
