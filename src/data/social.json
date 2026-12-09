@@ -1,0 +1,37 @@
+[
+  {
+    "id": "linkedin",
+    "platform": "linkedin",
+    "label": "LinkedIn",
+    "url": "",
+    "handle": ""
+  },
+  {
+    "id": "github",
+    "platform": "github",
+    "label": "GitHub",
+    "url": "",
+    "handle": ""
+  },
+  {
+    "id": "instagram",
+    "platform": "instagram",
+    "label": "Instagram",
+    "url": "",
+    "handle": ""
+  },
+  {
+    "id": "x",
+    "platform": "x",
+    "label": "X / Twitter",
+    "url": "",
+    "handle": ""
+  },
+  {
+    "id": "email",
+    "platform": "email",
+    "label": "Email",
+    "url": "",
+    "handle": ""
+  }
+]

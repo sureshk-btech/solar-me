@@ -1,0 +1,508 @@
+[
+  {
+    "id": "sun",
+    "name": "Sun",
+    "navigationLabel": "Sun",
+    "shortDescription": "Identity & the gravitational centre",
+    "isStar": true,
+    "orbitRadius": 0,
+    "initialAngle": 0,
+    "orbitSpeed": 0,
+    "orbitInclination": 0,
+    "size": 2.45,
+    "axialTilt": 0.12,
+    "rotationSpeed": 0.055,
+    "accentColor": "#FFC978",
+    "backgroundTint": "rgba(255, 195, 108, 0.13)",
+    "surface": {
+      "type": "sun",
+      "baseColor": "#FFB347",
+      "secondaryColor": "#FFF0B8",
+      "accentColor": "#FF6A1A",
+      "atmosphereColor": "#FFC978",
+      "atmosphereIntensity": 1.25,
+      "roughness": 0.4,
+      "metalness": 0.0
+    },
+    "camera": {
+      "distanceMultiplier": 3.55,
+      "elevation": 1.1,
+      "azimuthOffset": 0.32,
+      "panelSide": "right",
+      "targetOffsetX": 2.4
+    },
+    "animation": {
+      "transitionDuration": 2.4,
+      "hoverScale": 1.045,
+      "ambientPulse": 0.04
+    },
+    "content": {
+      "headline": "Suresh Kumar",
+      "quote": "Apparently, everything revolves around something. In my case, it's mostly unfinished ideas.",
+      "supportingCopy": "Curious by nature. Building by passion. Still trying to understand the universe, one pixel at a time.",
+      "sectionRole": "The Centre of My Universe",
+      "coordinates": "0.00 AU · ORIGIN",
+      "atmosphereNote": "Not everything in the universe needs an explanation. Some things are better explored."
+    }
+  },
+  {
+    "id": "mercury",
+    "name": "Mercury",
+    "navigationLabel": "Mercury",
+    "shortDescription": "Curiosity, learning & creative experiments",
+    "orbitRadius": 5.4,
+    "initialAngle": 0.72,
+    "orbitSpeed": 0.108,
+    "orbitInclination": 0.06,
+    "size": 0.58,
+    "axialTilt": 0.03,
+    "rotationSpeed": 0.08,
+    "accentColor": "#DFC29B",
+    "backgroundTint": "rgba(223, 194, 155, 0.11)",
+    "surface": {
+      "type": "mercury",
+      "baseColor": "#9E9589",
+      "secondaryColor": "#696159",
+      "accentColor": "#D6BFA3",
+      "atmosphereColor": "#FFC978",
+      "atmosphereIntensity": 0.35,
+      "roughness": 0.92,
+      "metalness": 0.06
+    },
+    "camera": {
+      "distanceMultiplier": 4.3,
+      "elevation": 0.42,
+      "azimuthOffset": 0.55,
+      "panelSide": "right",
+      "targetOffsetX": 0.85
+    },
+    "animation": {
+      "transitionDuration": 2.3,
+      "hoverScale": 1.14,
+      "ambientPulse": 0.02
+    },
+    "content": {
+      "headline": "Curiosity",
+      "quote": "Curiosity killed the cat. Fortunately, mine runs on JavaScript.",
+      "supportingCopy": "Always exploring ideas, learning new things and finding new ways to make technology do something interesting.",
+      "sectionRole": "Innermost Orbit · Exploration",
+      "coordinates": "0.39 AU · INNER ORBIT",
+      "highlightLabel": "Persistent Rabbit Holes",
+      "highlights": [
+        "Technology",
+        "Design",
+        "Photography",
+        "Learning",
+        "Exploration",
+        "Creative experimentation"
+      ]
+    }
+  },
+  {
+    "id": "venus",
+    "name": "Venus",
+    "navigationLabel": "Venus",
+    "shortDescription": "Aesthetics, craft & spinning backwards",
+    "orbitRadius": 8.1,
+    "initialAngle": 5.05,
+    "orbitSpeed": 0.086,
+    "orbitInclination": 0.035,
+    "size": 0.88,
+    "axialTilt": 0.05,
+    "rotationSpeed": -0.045,
+    "accentColor": "#F5CC8A",
+    "backgroundTint": "rgba(245, 204, 138, 0.13)",
+    "surface": {
+      "type": "venus",
+      "baseColor": "#D9A86C",
+      "secondaryColor": "#9E6A38",
+      "accentColor": "#F9E2B6",
+      "atmosphereColor": "#FFD285",
+      "atmosphereIntensity": 1.05,
+      "roughness": 0.72,
+      "metalness": 0.04
+    },
+    "camera": {
+      "distanceMultiplier": 4.1,
+      "elevation": 0.52,
+      "azimuthOffset": 0.46,
+      "panelSide": "right",
+      "targetOffsetX": 1.15
+    },
+    "animation": {
+      "transitionDuration": 2.45,
+      "hoverScale": 1.12,
+      "ambientPulse": 0.025
+    },
+    "content": {
+      "headline": "Aesthetics & Taste",
+      "quote": "Venus spins backwards compared to almost every other planet. Honestly, a solid approach to design.",
+      "supportingCopy": "Obsessing over the quiet invisible details — typography, rhythm, light and restraint — until an interface stops feeling like software and starts feeling like an experience.",
+      "sectionRole": "The Craft Orbit",
+      "coordinates": "0.72 AU · RETROGRADE SPIN",
+      "highlightLabel": "Design Obsessions",
+      "highlights": [
+        "Visual hierarchy",
+        "Micro-interactions",
+        "Typography",
+        "Atmospheric UI",
+        "Minimalism",
+        "Motion restraint"
+      ],
+      "atmosphereNote": "Brightest world in our sky, wrapped entirely in golden clouds."
+    }
+  },
+  {
+    "id": "earth",
+    "name": "Earth",
+    "navigationLabel": "Earth",
+    "shortDescription": "Home, roots & Chennai mornings",
+    "orbitRadius": 11.1,
+    "initialAngle": 2.42,
+    "orbitSpeed": 0.068,
+    "orbitInclination": -0.025,
+    "size": 0.98,
+    "axialTilt": 0.41,
+    "rotationSpeed": 0.14,
+    "accentColor": "#72BFFF",
+    "backgroundTint": "rgba(114, 191, 255, 0.13)",
+    "surface": {
+      "type": "earth",
+      "baseColor": "#1B4E89",
+      "secondaryColor": "#3A7C59",
+      "accentColor": "#9DC8E8",
+      "atmosphereColor": "#5EB6FF",
+      "atmosphereIntensity": 0.95,
+      "roughness": 0.62,
+      "metalness": 0.08,
+      "hasClouds": true,
+      "hasNightLights": true,
+      "hasSatellite": true,
+      "moons": [
+        {
+          "id": "luna",
+          "name": "Moon",
+          "distanceMultiplier": 2.42,
+          "size": 0.16,
+          "orbitSpeed": 0.28,
+          "inclination": 0.09,
+          "initialAngle": 2.15,
+          "color": "#B8BEC8"
+        }
+      ]
+    },
+    "camera": {
+      "distanceMultiplier": 4.05,
+      "elevation": 0.58,
+      "azimuthOffset": 0.48,
+      "panelSide": "right",
+      "targetOffsetX": 1.3
+    },
+    "animation": {
+      "transitionDuration": 2.5,
+      "hoverScale": 1.11,
+      "ambientPulse": 0.025
+    },
+    "content": {
+      "headline": "Home: Chennai, India",
+      "quote": "Chennai. Where the coffee is strong, the traffic is stronger, and patience is a survival skill.",
+      "supportingCopy": "Between everyday chaos and little moments of happiness, this is where my journey begins.",
+      "sectionRole": "Home Orbit · Roots",
+      "coordinates": "13.0827° N · 80.2707° E",
+      "minimal": true
+    }
+  },
+  {
+    "id": "mars",
+    "name": "Mars",
+    "navigationLabel": "Mars",
+    "shortDescription": "AI experiments & intelligent workflows",
+    "orbitRadius": 14.3,
+    "initialAngle": 4.22,
+    "orbitSpeed": 0.052,
+    "orbitInclination": 0.04,
+    "size": 0.78,
+    "axialTilt": 0.44,
+    "rotationSpeed": 0.12,
+    "accentColor": "#E58A63",
+    "backgroundTint": "rgba(229, 138, 99, 0.12)",
+    "surface": {
+      "type": "mars",
+      "baseColor": "#A84E32",
+      "secondaryColor": "#632B1B",
+      "accentColor": "#DDA07A",
+      "atmosphereColor": "#DF7852",
+      "atmosphereIntensity": 0.65,
+      "roughness": 0.88,
+      "metalness": 0.04
+    },
+    "camera": {
+      "distanceMultiplier": 4.15,
+      "elevation": 0.48,
+      "azimuthOffset": 0.52,
+      "panelSide": "right",
+      "targetOffsetX": 1.05
+    },
+    "animation": {
+      "transitionDuration": 2.6,
+      "hoverScale": 1.13,
+      "ambientPulse": 0.02
+    },
+    "content": {
+      "headline": "Experimenting with Intelligence",
+      "quote": "Teaching machines to think, while humans are still debating whether to read the documentation.",
+      "supportingCopy": "Exploring AI-assisted development, intelligent workflows and new ways of combining human creativity with technology.",
+      "sectionRole": "The AI Laboratory",
+      "coordinates": "1.52 AU · RED FRONTIER",
+      "highlightLabel": "Active Experiments",
+      "highlights": [
+        "AI-assisted coding",
+        "AI-powered development workflows",
+        "Generative AI exploration",
+        "Automation",
+        "Intelligent interfaces",
+        "Future technology experiments"
+      ]
+    }
+  },
+  {
+    "id": "jupiter",
+    "name": "Jupiter",
+    "navigationLabel": "Jupiter",
+    "shortDescription": "Professional craft, systems & frontend architecture",
+    "orbitRadius": 19.2,
+    "initialAngle": 0.18,
+    "orbitSpeed": 0.034,
+    "orbitInclination": -0.02,
+    "size": 1.66,
+    "axialTilt": 0.05,
+    "rotationSpeed": 0.18,
+    "accentColor": "#E6BE8E",
+    "backgroundTint": "rgba(230, 190, 142, 0.12)",
+    "surface": {
+      "type": "jupiter",
+      "baseColor": "#C99F76",
+      "secondaryColor": "#8C5E3E",
+      "accentColor": "#EFE0C9",
+      "atmosphereColor": "#E8B982",
+      "atmosphereIntensity": 0.68,
+      "roughness": 0.72,
+      "metalness": 0.02,
+      "moons": [
+        {
+          "id": "io",
+          "name": "Io",
+          "distanceMultiplier": 1.48,
+          "size": 0.11,
+          "orbitSpeed": 0.52,
+          "inclination": 0.03,
+          "initialAngle": 0.4,
+          "color": "#E3C16F"
+        },
+        {
+          "id": "europa",
+          "name": "Europa",
+          "distanceMultiplier": 1.85,
+          "size": 0.095,
+          "orbitSpeed": 0.34,
+          "inclination": -0.05,
+          "initialAngle": 2.6,
+          "color": "#D4DCE8"
+        },
+        {
+          "id": "ganymede",
+          "name": "Ganymede",
+          "distanceMultiplier": 2.26,
+          "size": 0.14,
+          "orbitSpeed": 0.21,
+          "inclination": 0.04,
+          "initialAngle": 4.7,
+          "color": "#AFA698"
+        }
+      ]
+    },
+    "camera": {
+      "distanceMultiplier": 3.7,
+      "elevation": 0.85,
+      "azimuthOffset": 0.46,
+      "panelSide": "right",
+      "targetOffsetX": 2.0
+    },
+    "animation": {
+      "transitionDuration": 2.8,
+      "hoverScale": 1.07,
+      "ambientPulse": 0.02
+    },
+    "content": {
+      "headline": "Building Digital Experiences",
+      "quote": "Years of making things pixel-perfect. Still waiting for the world to become people-perfect.",
+      "recentWorkTitle": "Building Enterprise-Grade Digital Experiences",
+      "supportingCopy": "From pixels and user journeys to engineering decisions and enterprise applications, the journey keeps evolving.",
+      "sectionRole": "The Professional Orbit",
+      "coordinates": "5.20 AU · GAS GIANT",
+      "highlightLabel": "Craft & Toolkit",
+      "highlights": [
+        "React",
+        "JavaScript / TypeScript",
+        "Frontend engineering",
+        "UX/UI",
+        "Design systems",
+        "Figma",
+        "AI-assisted development"
+      ],
+      "showEducation": true
+    }
+  },
+  {
+    "id": "saturn",
+    "name": "Saturn",
+    "navigationLabel": "Saturn",
+    "shortDescription": "Photography, cinema, travel & visual storytelling",
+    "orbitRadius": 24.8,
+    "initialAngle": 3.38,
+    "orbitSpeed": 0.023,
+    "orbitInclination": 0.045,
+    "size": 1.32,
+    "axialTilt": 0.46,
+    "rotationSpeed": 0.15,
+    "accentColor": "#F0D39A",
+    "backgroundTint": "rgba(240, 211, 154, 0.13)",
+    "surface": {
+      "type": "saturn",
+      "baseColor": "#D8C092",
+      "secondaryColor": "#A58A5E",
+      "accentColor": "#F4E5C2",
+      "atmosphereColor": "#EAD09E",
+      "atmosphereIntensity": 0.62,
+      "roughness": 0.75,
+      "metalness": 0.02,
+      "hasRings": true,
+      "ringInnerScale": 1.42,
+      "ringOuterScale": 2.55,
+      "ringColorInner": "#C7AE83",
+      "ringColorOuter": "#8C7858"
+    },
+    "camera": {
+      "distanceMultiplier": 4.45,
+      "elevation": 1.45,
+      "azimuthOffset": 0.56,
+      "panelSide": "right",
+      "targetOffsetX": 1.9
+    },
+    "animation": {
+      "transitionDuration": 3.0,
+      "hoverScale": 1.07,
+      "ambientPulse": 0.02
+    },
+    "content": {
+      "headline": "Beyond the Code",
+      "quote": "Some people collect things. I collect photographs, unfinished films and reasons to buy another camera.",
+      "supportingCopy": "Chasing golden hour light, quiet frames, aerial perspectives and stories that linger longer than a commit message.",
+      "sectionRole": "The Creative Orbit",
+      "coordinates": "9.58 AU · RINGED HORIZON",
+      "highlightLabel": "Frames & Frequencies",
+      "highlights": [
+        "Photography",
+        "Short films",
+        "Cinematography",
+        "Travel",
+        "Drone footage",
+        "Music",
+        "Visual storytelling"
+      ],
+      "cinematicMood": true
+    }
+  },
+  {
+    "id": "neptune",
+    "name": "Neptune",
+    "navigationLabel": "Neptune",
+    "shortDescription": "Connections, signals & starting a conversation",
+    "orbitRadius": 30.0,
+    "initialAngle": 5.38,
+    "orbitSpeed": 0.015,
+    "orbitInclination": -0.035,
+    "size": 1.06,
+    "axialTilt": 0.49,
+    "rotationSpeed": 0.13,
+    "accentColor": "#72BFFF",
+    "backgroundTint": "rgba(92, 156, 255, 0.14)",
+    "surface": {
+      "type": "neptune",
+      "baseColor": "#2753A8",
+      "secondaryColor": "#152E6E",
+      "accentColor": "#6CAEFF",
+      "atmosphereColor": "#4A94FF",
+      "atmosphereIntensity": 1.05,
+      "roughness": 0.55,
+      "metalness": 0.05
+    },
+    "camera": {
+      "distanceMultiplier": 4.2,
+      "elevation": 0.65,
+      "azimuthOffset": 0.45,
+      "panelSide": "right",
+      "targetOffsetX": 1.55
+    },
+    "animation": {
+      "transitionDuration": 3.1,
+      "hoverScale": 1.1,
+      "ambientPulse": 0.025
+    },
+    "content": {
+      "headline": "Connect With Me",
+      "quote": "The universe is expanding. My contact list, unfortunately, isn't.",
+      "supportingCopy": "Every interesting journey begins with a connection. Let's exchange ideas, build something interesting or simply say hello.",
+      "sectionRole": "Beyond the Known",
+      "coordinates": "30.07 AU · DEEP SPACE",
+      "showSocial": true,
+      "showContact": true
+    }
+  },
+  {
+    "id": "pluto",
+    "name": "Pluto",
+    "navigationLabel": "Pluto",
+    "shortDescription": "Still orbiting anyway",
+    "orbitRadius": 34.8,
+    "initialAngle": 3.85,
+    "orbitSpeed": 0.011,
+    "orbitInclination": 0.145,
+    "size": 0.52,
+    "axialTilt": 0.62,
+    "rotationSpeed": 0.09,
+    "accentColor": "#D5C4E8",
+    "backgroundTint": "rgba(213, 196, 232, 0.12)",
+    "surface": {
+      "type": "pluto",
+      "baseColor": "#BFAEA3",
+      "secondaryColor": "#6B4A42",
+      "accentColor": "#EFE7DE",
+      "atmosphereColor": "#B7CCF0",
+      "atmosphereIntensity": 0.58,
+      "roughness": 0.84,
+      "metalness": 0.05
+    },
+    "camera": {
+      "distanceMultiplier": 4.6,
+      "elevation": 0.42,
+      "azimuthOffset": 0.48,
+      "panelSide": "right",
+      "targetOffsetX": 0.78
+    },
+    "animation": {
+      "transitionDuration": 3.2,
+      "hoverScale": 1.18,
+      "ambientPulse": 0.02
+    },
+    "content": {
+      "headline": "Be Like Pluto",
+      "quote": "Scientists said Pluto isn't a planet anymore. Pluto didn't care — it's still revolving around the Sun anyway.",
+      "supportingCopy": "Be like Pluto. Don't care about what others say. Keep moving in your own tilted orbit and keep showing up, regardless of the label anyone puts on you.",
+      "sectionRole": "The Unbothered Orbit",
+      "coordinates": "39.48 AU · KUIPER REBEL",
+      "atmosphereNote": "Demoted in 2006. Unbothered since forever.",
+      "minimal": true
+    }
+  }
+]

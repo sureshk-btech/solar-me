@@ -1,0 +1,59 @@
+{
+  "title": "SURESH KUMAR",
+  "subtitle": "A Journey Through Me",
+  "primaryTagline": "Somewhere in this universe, I am still figuring things out.",
+  "supportingCopy": "Building things, collecting moments and occasionally questioning the universe.",
+  "philosophy": "Not everything in the universe needs an explanation. Some things are better explored.",
+  "intro": {
+    "durationMs": 6200,
+    "prompt": "Choose a planet. Explore a story.",
+    "skipLabel": "Skip intro",
+    "replayLabel": "Replay intro"
+  },
+  "navigation": {
+    "overviewLabel": "Solar System",
+    "returnLabel": "Return to Solar System",
+    "exploreLabel": "Explore orbit",
+    "soundOnLabel": "Ambient sound on",
+    "soundOffLabel": "Ambient sound off",
+    "contactShortcutLabel": "Contact",
+    "sunShortcutLabel": "Centre",
+    "previousLabel": "Previous body",
+    "nextLabel": "Next body",
+    "keyboardHint": "Drag to orbit · Click a planet · Esc to return"
+  },
+  "overviewCamera": {
+    "position": [0, 22.5, 46.5],
+    "mobilePosition": [0, 32, 60],
+    "target": [0, -0.8, 0],
+    "fov": 42
+  },
+  "contact": {
+    "formTitle": "Send a Transmission",
+    "formSubtitle": "Messages go straight to my inbox — no carrier pigeons, no automated autoresponders.",
+    "fields": {
+      "name": {
+        "label": "Name",
+        "placeholder": "Your name"
+      },
+      "email": {
+        "label": "Email",
+        "placeholder": "you@domain.com"
+      },
+      "subject": {
+        "label": "Subject",
+        "placeholder": "An idea, a project, or a hello"
+      },
+      "message": {
+        "label": "Message",
+        "placeholder": "Tell me what you're building or thinking about..."
+      }
+    },
+    "submitLabel": "Transmit message",
+    "submittingLabel": "Transmitting...",
+    "successTitle": "Signal received",
+    "successMessage": "Your message made it across the void. I will read it and reply soon.",
+    "sendAnotherLabel": "Send another message",
+    "errorFallback": "The transmission failed to send. Please check your connection and try again."
+  }
+}
