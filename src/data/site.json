@@ -1,9 +1,9 @@
 {
   "title": "SURESH KUMAR",
   "subtitle": "A Journey Through Me",
-  "primaryTagline": "Somewhere in this universe, I am still figuring things out.",
-  "supportingCopy": "Building things, collecting moments and occasionally questioning the universe.",
-  "philosophy": "Not everything in the universe needs an explanation. Some things are better explored.",
+  "primaryTagline": "Somewhere in this universe, I am still figuring things out. Slowly, and with too many open tabs.",
+  "supportingCopy": "Building interfaces, hoarding half-finished ideas and occasionally negotiating with the universe.",
+  "philosophy": "Not everything in the universe needs an explanation. Some things are better left mildly confusing.",
   "intro": {
     "durationMs": 6200,
     "prompt": "Choose a planet. Explore a story.",
@@ -23,14 +23,14 @@
     "keyboardHint": "Drag to orbit · Click a planet · Esc to return"
   },
   "overviewCamera": {
-    "position": [0, 22.5, 46.5],
-    "mobilePosition": [0, 32, 60],
-    "target": [0, -0.8, 0],
+    "position": [0, 19.5, 47.5],
+    "mobilePosition": [0, 29, 60],
+    "target": [0, 0.2, 0],
     "fov": 42
   },
   "contact": {
     "formTitle": "Send a Transmission",
-    "formSubtitle": "Messages go straight to my inbox — no carrier pigeons, no automated autoresponders.",
+    "formSubtitle": "Messages go straight to my inbox — no carrier pigeons, no AI auto-replies pretending to be deeply moved.",
     "fields": {
       "name": {
         "label": "Name",
@@ -52,7 +52,7 @@
     "submitLabel": "Transmit message",
     "submittingLabel": "Transmitting...",
     "successTitle": "Signal received",
-    "successMessage": "Your message made it across the void. I will read it and reply soon.",
+    "successMessage": "Your message actually survived the void. I will read it personally and reply once my coffee kicks in.",
     "sendAnotherLabel": "Send another message",
     "errorFallback": "The transmission failed to send. Please check your connection and try again."
   }

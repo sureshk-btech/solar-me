@@ -14,6 +14,7 @@ interface SolarSystemSceneProps {
   bodies: CelestialBodyConfig[];
   site: SiteConfig;
   activePlanet: CelestialBodyConfig | null;
+  overviewResetKey: number;
   hoveredId: string | null;
   introProgress: number;
   introComplete: boolean;
@@ -29,6 +30,7 @@ interface SceneRigProps {
   bodies: CelestialBodyConfig[];
   site: SiteConfig;
   activePlanet: CelestialBodyConfig | null;
+  overviewResetKey: number;
   hoveredId: string | null;
   introProgress: number;
   introComplete: boolean;
@@ -44,6 +46,7 @@ function SceneRig({
   bodies,
   site,
   activePlanet,
+  overviewResetKey,
   hoveredId,
   introProgress,
   introComplete,
@@ -61,6 +64,7 @@ function SceneRig({
   useCameraTransition({
     activePlanet,
     overviewCamera: site.overviewCamera,
+    overviewResetKey,
     bodyPositionsRef,
     controlsRef,
     flightIntensityRef,

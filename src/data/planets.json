@@ -3,7 +3,7 @@
     "id": "sun",
     "name": "Sun",
     "navigationLabel": "Sun",
-    "shortDescription": "Identity & the gravitational centre",
+    "shortDescription": "Identity & self-appointed centre of gravity",
     "isStar": true,
     "orbitRadius": 0,
     "initialAngle": 0,
@@ -38,18 +38,18 @@
     },
     "content": {
       "headline": "Suresh Kumar",
-      "quote": "Apparently, everything revolves around something. In my case, it's mostly unfinished ideas.",
-      "supportingCopy": "Curious by nature. Building by passion. Still trying to understand the universe, one pixel at a time.",
+      "quote": "The gravitational centre of my universe. Not that the universe has officially acknowledged it yet.",
+      "supportingCopy": "Curious by default, building by obsession, and still trying to make sense of the cosmos one stubborn pixel at a time.",
       "sectionRole": "The Centre of My Universe",
       "coordinates": "0.00 AU · ORIGIN",
-      "atmosphereNote": "Not everything in the universe needs an explanation. Some things are better explored."
+      "atmosphereNote": "Not everything in the universe needs an explanation. Some things are better left mildly confusing."
     }
   },
   {
     "id": "mercury",
     "name": "Mercury",
     "navigationLabel": "Mercury",
-    "shortDescription": "Curiosity, learning & creative experiments",
+    "shortDescription": "Curiosity & 47 open browser tabs",
     "orbitRadius": 5.4,
     "initialAngle": 0.72,
     "orbitSpeed": 0.108,
@@ -83,11 +83,11 @@
     },
     "content": {
       "headline": "Curiosity",
-      "quote": "Curiosity killed the cat. Fortunately, mine runs on JavaScript.",
-      "supportingCopy": "Always exploring ideas, learning new things and finding new ways to make technology do something interesting.",
+      "quote": "Curiosity killed the cat. Mine just opened another browser tab and forgot why.",
+      "supportingCopy": "Perpetually chasing new ideas, learning things nobody asked for yet and convincing technology to behave slightly better than expected.",
       "sectionRole": "Innermost Orbit · Exploration",
       "coordinates": "0.39 AU · INNER ORBIT",
-      "highlightLabel": "Persistent Rabbit Holes",
+      "highlightLabel": "Chronic Rabbit Holes",
       "highlights": [
         "Technology",
         "Design",
@@ -136,11 +136,11 @@
     },
     "content": {
       "headline": "Aesthetics & Taste",
-      "quote": "Venus spins backwards compared to almost every other planet. Honestly, a solid approach to design.",
-      "supportingCopy": "Obsessing over the quiet invisible details — typography, rhythm, light and restraint — until an interface stops feeling like software and starts feeling like an experience.",
+      "quote": "Obsessed with beauty, balance and tiny details. Apparently, even pixels have higher standards than people.",
+      "supportingCopy": "Agonizing over invisible details — typography, rhythm, light and restraint — until an interface stops feeling like software and starts feeling deliberate.",
       "sectionRole": "The Craft Orbit",
       "coordinates": "0.72 AU · RETROGRADE SPIN",
-      "highlightLabel": "Design Obsessions",
+      "highlightLabel": "Unreasonable Standards",
       "highlights": [
         "Visual hierarchy",
         "Micro-interactions",
@@ -149,14 +149,14 @@
         "Minimalism",
         "Motion restraint"
       ],
-      "atmosphereNote": "Brightest world in our sky, wrapped entirely in golden clouds."
+      "atmosphereNote": "Venus spins backwards compared to almost every other planet. Honestly, a solid approach to design."
     }
   },
   {
     "id": "earth",
     "name": "Earth",
     "navigationLabel": "Earth",
-    "shortDescription": "Home, roots & Chennai mornings",
+    "shortDescription": "Home, strong coffee & Chennai traffic",
     "orbitRadius": 11.1,
     "initialAngle": 2.42,
     "orbitSpeed": 0.068,
@@ -205,8 +205,8 @@
     },
     "content": {
       "headline": "Home: Chennai, India",
-      "quote": "Chennai. Where the coffee is strong, the traffic is stronger, and patience is a survival skill.",
-      "supportingCopy": "Between everyday chaos and little moments of happiness, this is where my journey begins.",
+      "quote": "Chennai. Where the coffee is strong, the traffic is stronger, and patience is no longer optional.",
+      "supportingCopy": "Somewhere between everyday humidity, honking symphonies and quiet mornings that make it all worth it — this is where my journey begins.",
       "sectionRole": "Home Orbit · Roots",
       "coordinates": "13.0827° N · 80.2707° E",
       "minimal": true
@@ -216,7 +216,7 @@
     "id": "mars",
     "name": "Mars",
     "navigationLabel": "Mars",
-    "shortDescription": "AI experiments & intelligent workflows",
+    "shortDescription": "AI experiments & unread documentation",
     "orbitRadius": 14.3,
     "initialAngle": 4.22,
     "orbitSpeed": 0.052,
@@ -234,7 +234,8 @@
       "atmosphereColor": "#DF7852",
       "atmosphereIntensity": 0.65,
       "roughness": 0.88,
-      "metalness": 0.04
+      "metalness": 0.04,
+      "asteroidFlow": "rocky"
     },
     "camera": {
       "distanceMultiplier": 4.15,
@@ -250,8 +251,8 @@
     },
     "content": {
       "headline": "Experimenting with Intelligence",
-      "quote": "Teaching machines to think, while humans are still debating whether to read the documentation.",
-      "supportingCopy": "Exploring AI-assisted development, intelligent workflows and new ways of combining human creativity with technology.",
+      "quote": "Experimenting with AI and teaching machines to think. Still waiting for humans to read the documentation.",
+      "supportingCopy": "Building AI-assisted workflows, intelligent tools and small experiments in combining human taste with machines that never complain about Mondays.",
       "sectionRole": "The AI Laboratory",
       "coordinates": "1.52 AU · RED FRONTIER",
       "highlightLabel": "Active Experiments",
@@ -269,7 +270,7 @@
     "id": "jupiter",
     "name": "Jupiter",
     "navigationLabel": "Jupiter",
-    "shortDescription": "Professional craft, systems & frontend architecture",
+    "shortDescription": "Engineering craft & endless pixel tweaks",
     "orbitRadius": 19.2,
     "initialAngle": 0.18,
     "orbitSpeed": 0.034,
@@ -288,6 +289,7 @@
       "atmosphereIntensity": 0.68,
       "roughness": 0.72,
       "metalness": 0.02,
+      "asteroidFlow": "rocky",
       "moons": [
         {
           "id": "io",
@@ -335,9 +337,9 @@
     },
     "content": {
       "headline": "Building Digital Experiences",
-      "quote": "Years of making things pixel-perfect. Still waiting for the world to become people-perfect.",
+      "quote": "Years of making things pixel-perfect, building complex systems and learning that perfection is a bug that never gets fixed.",
       "recentWorkTitle": "Building Enterprise-Grade Digital Experiences",
-      "supportingCopy": "From pixels and user journeys to engineering decisions and enterprise applications, the journey keeps evolving.",
+      "supportingCopy": "From wireframes and user journeys to architecture calls and enterprise applications — shipping resilient software while pretending the final build is actually final.",
       "sectionRole": "The Professional Orbit",
       "coordinates": "5.20 AU · GAS GIANT",
       "highlightLabel": "Craft & Toolkit",
@@ -357,7 +359,7 @@
     "id": "saturn",
     "name": "Saturn",
     "navigationLabel": "Saturn",
-    "shortDescription": "Photography, cinema, travel & visual storytelling",
+    "shortDescription": "Photography, cinema & unfinished side quests",
     "orbitRadius": 24.8,
     "initialAngle": 3.38,
     "orbitSpeed": 0.023,
@@ -396,11 +398,11 @@
     },
     "content": {
       "headline": "Beyond the Code",
-      "quote": "Some people collect things. I collect photographs, unfinished films and reasons to buy another camera.",
-      "supportingCopy": "Chasing golden hour light, quiet frames, aerial perspectives and stories that linger longer than a commit message.",
+      "quote": "Collecting photographs, chasing golden hours and starting more creative projects than I can reasonably finish.",
+      "supportingCopy": "Hunting quiet light, aerial frames, short films and compelling excuses to justify yet another lens on a perfectly normal Tuesday.",
       "sectionRole": "The Creative Orbit",
       "coordinates": "9.58 AU · RINGED HORIZON",
-      "highlightLabel": "Frames & Frequencies",
+      "highlightLabel": "Frames & Side Quests",
       "highlights": [
         "Photography",
         "Short films",
@@ -417,7 +419,7 @@
     "id": "neptune",
     "name": "Neptune",
     "navigationLabel": "Neptune",
-    "shortDescription": "Connections, signals & starting a conversation",
+    "shortDescription": "Signals, connections & filtering out spam",
     "orbitRadius": 30.0,
     "initialAngle": 5.38,
     "orbitSpeed": 0.015,
@@ -451,8 +453,8 @@
     },
     "content": {
       "headline": "Connect With Me",
-      "quote": "The universe is expanding. My contact list, unfortunately, isn't.",
-      "supportingCopy": "Every interesting journey begins with a connection. Let's exchange ideas, build something interesting or simply say hello.",
+      "quote": "Sending signals into the universe, hoping someone interesting responds. Spam doesn't count as intelligent life.",
+      "supportingCopy": "Every good collaboration starts with a human message. Exchange an idea, pitch something ambitious or simply say hello before the void gets awkward.",
       "sectionRole": "Beyond the Known",
       "coordinates": "30.07 AU · DEEP SPACE",
       "showSocial": true,
@@ -463,9 +465,9 @@
     "id": "pluto",
     "name": "Pluto",
     "navigationLabel": "Pluto",
-    "shortDescription": "Still orbiting anyway",
+    "shortDescription": "Demoted, unbothered & still orbiting",
     "orbitRadius": 34.8,
-    "initialAngle": 3.85,
+    "initialAngle": 5.14,
     "orbitSpeed": 0.011,
     "orbitInclination": 0.145,
     "size": 0.52,
@@ -481,7 +483,8 @@
       "atmosphereColor": "#B7CCF0",
       "atmosphereIntensity": 0.58,
       "roughness": 0.84,
-      "metalness": 0.05
+      "metalness": 0.05,
+      "asteroidFlow": "icy"
     },
     "camera": {
       "distanceMultiplier": 4.6,
@@ -497,11 +500,11 @@
     },
     "content": {
       "headline": "Be Like Pluto",
-      "quote": "Scientists said Pluto isn't a planet anymore. Pluto didn't care — it's still revolving around the Sun anyway.",
-      "supportingCopy": "Be like Pluto. Don't care about what others say. Keep moving in your own tilted orbit and keep showing up, regardless of the label anyone puts on you.",
+      "quote": "Demoted from the planetary club, but still orbiting the Sun. Proof that a change in designation doesn't require a change in direction.",
+      "supportingCopy": "Scientists took away the title; Pluto kept the orbit. Don't care about what others call you — stay on your own tilted path and keep showing up anyway.",
       "sectionRole": "The Unbothered Orbit",
       "coordinates": "39.48 AU · KUIPER REBEL",
-      "atmosphereNote": "Demoted in 2006. Unbothered since forever.",
+      "atmosphereNote": "Status: Demoted in 2006. Unbothered since forever.",
       "minimal": true
     }
   }

@@ -67,15 +67,17 @@ export const SUN_FRAGMENT_SHADER = /* glsl */ `
     float gran = fbm(nPos * 6.4 + vec3(-t * 0.5, q * 1.4, t * 0.7));
     float energy = clamp(q * 0.65 + gran * 0.55, 0.0, 1.0);
 
-    vec3 deepSolar = vec3(0.86, 0.31, 0.05);
-    vec3 warmGold = vec3(1.0, 0.74, 0.34);
-    vec3 brightCore = vec3(1.0, 0.96, 0.84);
+    vec3 darkSpot = vec3(0.56, 0.14, 0.02);
+    vec3 deepSolar = vec3(0.88, 0.34, 0.06);
+    vec3 warmGold = vec3(0.98, 0.66, 0.24);
+    vec3 brightCore = vec3(1.0, 0.86, 0.56);
 
-    vec3 color = mix(deepSolar, warmGold, smoothstep(0.22, 0.68, energy));
-    color = mix(color, brightCore, smoothstep(0.62, 0.94, energy));
+    vec3 color = mix(darkSpot, deepSolar, smoothstep(0.14, 0.44, energy));
+    color = mix(color, warmGold, smoothstep(0.4, 0.74, energy));
+    color = mix(color, brightCore, smoothstep(0.72, 0.96, energy));
 
-    float fresnel = pow(1.0 - max(dot(vWorldNormal, vViewDir), 0.0), 2.4);
-    color += vec3(1.0, 0.82, 0.48) * fresnel * 0.72;
+    float fresnel = pow(1.0 - max(dot(vWorldNormal, vViewDir), 0.0), 2.8);
+    color += vec3(0.95, 0.58, 0.22) * fresnel * 0.26;
 
     gl_FragColor = vec4(color * uIntensity, 1.0);
   }
@@ -314,17 +316,17 @@ export const ACCRETION_DISK_FRAGMENT_SHADER = /* glsl */ `
     // Subtle relativistic Doppler beaming (one side slightly brighter)
     float doppler = 0.82 + 0.34 * cos(angle - 0.65);
 
-    vec3 whiteHot = vec3(1.0, 0.96, 0.86);
-    vec3 solarAmber = vec3(1.0, 0.69, 0.30);
-    vec3 deepEmber = vec3(0.68, 0.24, 0.06);
+    vec3 whiteHot = vec3(0.96, 0.98, 1.0);
+    vec3 paleChampagne = vec3(0.92, 0.84, 0.72);
+    vec3 coolWisp = vec3(0.36, 0.54, 0.82);
 
-    vec3 color = mix(whiteHot, solarAmber, smoothstep(0.04, 0.38, r));
-    color = mix(color, deepEmber, smoothstep(0.42, 0.92, r));
+    vec3 color = mix(whiteHot, paleChampagne, smoothstep(0.05, 0.42, r));
+    color = mix(color, coolWisp, smoothstep(0.45, 0.94, r));
 
-    float density = (0.48 + 0.52 * filaments) * (0.72 + 0.28 * rings);
-    float innerFlare = exp(-r * 14.0) * 1.15;
-    vec3 finalColor = (color * density + whiteHot * innerFlare) * doppler * 1.25;
-    float alpha = clamp((innerEdge * outerEdge * density + innerFlare * 0.65) * 0.96, 0.0, 1.0);
+    float density = (0.46 + 0.54 * filaments) * (0.72 + 0.28 * rings);
+    float innerFlare = exp(-r * 16.0) * 0.88;
+    vec3 finalColor = (color * density + whiteHot * innerFlare) * doppler * 0.98;
+    float alpha = clamp((innerEdge * outerEdge * density + innerFlare * 0.58) * 0.94, 0.0, 1.0);
 
     gl_FragColor = vec4(finalColor, alpha);
   }
@@ -348,74 +350,41 @@ export const BLACKHOLE_HALO_FRAGMENT_SHADER = /* glsl */ `
     vec2 p = (vUv - 0.5) * 2.0;
     float dist = length(p);
 
-    // Event horizon shadow radius around 0.31 in billboard UV space
-    float shadowRadius = 0.305;
+    // Event horizon shadow radius around 0.33 in billboard UV space so the dark core stays unmistakable
+    float shadowRadius = 0.33;
 
-    // Razor-sharp incandescent photon ring hugging the black shadow
-    float photonRing = exp(-pow((dist - shadowRadius) * 26.0, 2.0));
+    // Razor-sharp incandescent photon ring hugging the pitch-black shadow
+    float photonRing = exp(-pow((dist - shadowRadius) * 32.0, 2.0));
 
     // Gravitationally lensed upper & lower luminous arches (Interstellar-inspired Einstein warp)
-    float archBand = exp(-pow((dist - 0.39) * 9.5, 2.0));
-    float verticalEmphasis = pow(abs(p.y) / max(dist, 0.001), 1.25);
-    float lensedArches = archBand * (0.28 + 0.88 * verticalEmphasis);
+    float archBand = exp(-pow((dist - 0.415) * 11.5, 2.0));
+    float verticalEmphasis = pow(abs(p.y) / max(dist, 0.001), 1.35);
+    float lensedArches = archBand * (0.2 + 0.86 * verticalEmphasis);
 
-    // Soft outer golden gravitational scatter glow
-    float outerGlow = exp(-pow(max(0.0, dist - shadowRadius) * 3.8, 1.45)) * 0.36;
+    // Subtle cool-silver outer gravitational scatter glow (kept restrained so core never washes out)
+    float outerGlow = exp(-pow(max(0.0, dist - shadowRadius) * 5.2, 1.55)) * 0.22;
 
     // Subtle shimmer along the lensed light arch
     float angle = atan(p.y, p.x);
     float t = mix(uTime * 0.55, 0.0, uReducedMotion);
     float shimmer = 0.88 + 0.12 * sin(angle * 4.0 + t);
 
-    // Keep interior strictly transparent so the black shadow core stays pitch black
-    float outsideShadow = smoothstep(shadowRadius - 0.025, shadowRadius + 0.012, dist);
+    // Hard interior cutoff so the black shadow core stays pitch black even at long distance
+    float outsideShadow = smoothstep(shadowRadius - 0.01, shadowRadius + 0.015, dist);
 
-    vec3 innerGold = vec3(1.0, 0.94, 0.80);
-    vec3 amberHalo = vec3(1.0, 0.64, 0.25);
+    vec3 innerSilver = vec3(0.97, 0.97, 1.0);
+    vec3 paleGold = vec3(0.88, 0.82, 0.72);
+    vec3 coolEdge = vec3(0.44, 0.62, 0.90);
 
-    vec3 color = mix(amberHalo, innerGold, clamp(photonRing * 0.9 + lensedArches * 0.45, 0.0, 1.0));
-    float intensity = (photonRing * 1.15 + lensedArches * 0.72 * shimmer + outerGlow) * outsideShadow;
+    vec3 color = mix(coolEdge, paleGold, clamp(lensedArches * 0.85, 0.0, 1.0));
+    color = mix(color, innerSilver, clamp(photonRing * 0.92, 0.0, 1.0));
+    float intensity = (photonRing * 0.98 + lensedArches * 0.62 * shimmer + outerGlow) * outsideShadow;
 
     // Fade cleanly before quad edge so no square boundary ever shows
-    float edgeFade = 1.0 - smoothstep(0.72, 1.0, dist);
+    float edgeFade = 1.0 - smoothstep(0.7, 1.0, dist);
     float alpha = clamp(intensity * edgeFade, 0.0, 1.0);
 
-    gl_FragColor = vec4(color * 1.18, alpha);
-  }
-`;
-
-export const SOLAR_FLARE_VERTEX_SHADER = /* glsl */ `
-  varying vec2 vUv;
-
-  void main() {
-    vUv = uv;
-    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-  }
-`;
-
-export const SOLAR_FLARE_FRAGMENT_SHADER = /* glsl */ `
-  uniform float uOpacity;
-  varying vec2 vUv;
-
-  void main() {
-    vec2 p = (vUv - 0.5) * 2.0;
-
-    // Razor-thin horizontal 70mm anamorphic streak
-    float horizMain = exp(-abs(p.y) * 28.0) * exp(-abs(p.x) * 2.6);
-    float horizSoft = exp(-abs(p.y) * 9.5) * exp(-abs(p.x) * 3.8) * 0.35;
-
-    // Subtle vertical cross-halation near core
-    float coreGlow = exp(-dot(p, p) * 9.0) * 0.42;
-
-    // Warm golden inner streak blending subtly into cool anamorphic cyan toward tips
-    vec3 warmCore = vec3(1.0, 0.86, 0.58);
-    vec3 coolTip = vec3(0.45, 0.75, 1.0);
-    vec3 color = mix(warmCore, coolTip, smoothstep(0.18, 0.85, abs(p.x)));
-
-    float edgeMask = (1.0 - smoothstep(0.78, 1.0, abs(p.x))) * (1.0 - smoothstep(0.78, 1.0, abs(p.y)));
-    float alpha = clamp((horizMain * 0.62 + horizSoft + coreGlow) * edgeMask * uOpacity, 0.0, 0.85);
-
-    gl_FragColor = vec4(color * 1.15, alpha);
+    gl_FragColor = vec4(color * 0.96, alpha);
   }
 `;
 

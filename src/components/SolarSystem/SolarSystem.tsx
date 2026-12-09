@@ -2,6 +2,7 @@ import { useCallback } from 'react';
 import * as THREE from 'three';
 import type { CelestialBodyConfig } from '../../types/orbit';
 import { AsteroidBelt } from './AsteroidBelt';
+import { AsteroidStream } from './AsteroidStream';
 import { BlackHole } from './BlackHole';
 import { Comets } from './Comets';
 import { OrbitPath } from './OrbitPath';
@@ -44,6 +45,10 @@ export function SolarSystem({
     [bodyPositionsRef],
   );
 
+  const activeAsteroidFlow = activeId
+    ? bodies.find((b) => b.id === activeId)?.surface.asteroidFlow ?? null
+    : null;
+
   return (
     <group>
       {/* Subtle deep-space ambient + cool cosmic rim fill so night hemispheres stay atmospheric */}
@@ -54,6 +59,11 @@ export function SolarSystem({
       <BlackHole reducedMotion={reducedMotion} />
       <Comets reducedMotion={reducedMotion} />
       <AsteroidBelt isMobile={isMobile} reducedMotion={reducedMotion} />
+      <AsteroidStream
+        mode={activeAsteroidFlow}
+        isMobile={isMobile}
+        reducedMotion={reducedMotion}
+      />
       <SpaceJet reducedMotion={reducedMotion} />
 
       {bodies.map((body) => {

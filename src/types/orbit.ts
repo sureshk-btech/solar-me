@@ -34,6 +34,7 @@ export interface SurfaceConfig {
   hasClouds?: boolean;
   hasNightLights?: boolean;
   hasSatellite?: boolean;
+  asteroidFlow?: 'rocky' | 'icy';
   moons?: MoonConfig[];
   hasRings?: boolean;
   ringInnerScale?: number;

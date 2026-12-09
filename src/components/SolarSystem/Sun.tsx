@@ -6,8 +6,6 @@ import type { CelestialBodyConfig } from '../../types/orbit';
 import {
   CORONA_FRAGMENT_SHADER,
   CORONA_VERTEX_SHADER,
-  SOLAR_FLARE_FRAGMENT_SHADER,
-  SOLAR_FLARE_VERTEX_SHADER,
   SUN_FRAGMENT_SHADER,
   SUN_VERTEX_SHADER,
 } from './shaders';
@@ -39,7 +37,6 @@ export function Sun({
 }: SunProps) {
   const groupRef = useRef<THREE.Group>(null);
   const meshRef = useRef<THREE.Mesh>(null);
-  const flareRef = useRef<THREE.Mesh>(null);
   const originRef = useRef(new THREE.Vector3(0, 0, 0));
 
   const segments = isMobile ? 36 : 56;
@@ -48,24 +45,21 @@ export function Sun({
     sunMaterial,
     innerCoronaMaterial,
     outerCoronaMaterial,
-    flareMaterial,
     sphereGeo,
     innerCoronaGeo,
     outerCoronaGeo,
-    flareGeo,
   } =
     useMemo(() => {
       const sGeo = new THREE.SphereGeometry(config.size, segments, segments);
-      const icGeo = new THREE.SphereGeometry(config.size * 1.24, 32, 32);
-      const ocGeo = new THREE.SphereGeometry(config.size * 1.65, 32, 32);
-      const fGeo = new THREE.PlaneGeometry(config.size * 8.6, config.size * 2.1);
+      const icGeo = new THREE.SphereGeometry(config.size * 1.18, 32, 32);
+      const ocGeo = new THREE.SphereGeometry(config.size * 1.46, 32, 32);
 
       const sMat = new THREE.ShaderMaterial({
         vertexShader: SUN_VERTEX_SHADER,
         fragmentShader: SUN_FRAGMENT_SHADER,
         uniforms: {
           uTime: { value: 0 },
-          uIntensity: { value: 1.15 },
+          uIntensity: { value: 0.78 },
         },
       });
 
@@ -77,8 +71,8 @@ export function Sun({
         blending: THREE.AdditiveBlending,
         side: THREE.BackSide,
         uniforms: {
-          uColor: { value: new THREE.Color('#FFC978') },
-          uOpacity: { value: 0.72 },
+          uColor: { value: new THREE.Color('#FFAA44') },
+          uOpacity: { value: 0.36 },
         },
       });
 
@@ -90,19 +84,8 @@ export function Sun({
         blending: THREE.AdditiveBlending,
         side: THREE.BackSide,
         uniforms: {
-          uColor: { value: new THREE.Color('#FF9638') },
-          uOpacity: { value: 0.34 },
-        },
-      });
-
-      const fMat = new THREE.ShaderMaterial({
-        vertexShader: SOLAR_FLARE_VERTEX_SHADER,
-        fragmentShader: SOLAR_FLARE_FRAGMENT_SHADER,
-        transparent: true,
-        depthWrite: false,
-        blending: THREE.AdditiveBlending,
-        uniforms: {
-          uOpacity: { value: 0.42 },
+          uColor: { value: new THREE.Color('#E8681E') },
+          uOpacity: { value: 0.16 },
         },
       });
 
@@ -110,11 +93,9 @@ export function Sun({
         sunMaterial: sMat,
         innerCoronaMaterial: icMat,
         outerCoronaMaterial: ocMat,
-        flareMaterial: fMat,
         sphereGeo: sGeo,
         innerCoronaGeo: icGeo,
         outerCoronaGeo: ocGeo,
-        flareGeo: fGeo,
       };
     }, [config.size, segments]);
 
@@ -127,24 +108,20 @@ export function Sun({
       sphereGeo.dispose();
       innerCoronaGeo.dispose();
       outerCoronaGeo.dispose();
-      flareGeo.dispose();
       sunMaterial.dispose();
       innerCoronaMaterial.dispose();
       outerCoronaMaterial.dispose();
-      flareMaterial.dispose();
     };
   }, [
     sphereGeo,
     innerCoronaGeo,
     outerCoronaGeo,
-    flareGeo,
     sunMaterial,
     innerCoronaMaterial,
     outerCoronaMaterial,
-    flareMaterial,
   ]);
 
-  useFrame(({ clock, camera }, delta) => {
+  useFrame(({ clock }, delta) => {
     const t = clock.getElapsedTime();
     if (!reducedMotion) {
       sunMaterial.uniforms.uTime.value = t;
@@ -167,18 +144,11 @@ export function Sun({
     }
 
     sunMaterial.uniforms.uIntensity.value =
-      (0.2 + 0.95 * emergence) * (isHovered ? 1.12 : 1.0);
+      (0.18 + 0.6 * emergence) * (isHovered ? 1.1 : 1.0);
     innerCoronaMaterial.uniforms.uOpacity.value =
-      (isHovered ? 0.88 : 0.68) * emergence;
+      (isHovered ? 0.48 : 0.34) * emergence;
     outerCoronaMaterial.uniforms.uOpacity.value =
-      (isHovered ? 0.44 : 0.31) * emergence;
-
-    if (flareRef.current) {
-      flareRef.current.lookAt(camera.position);
-      const flareBreath = reducedMotion ? 1 : 0.92 + 0.08 * Math.sin(t * 1.1);
-      flareMaterial.uniforms.uOpacity.value =
-        (isHovered ? 0.56 : 0.4) * emergence * flareBreath;
-    }
+      (isHovered ? 0.22 : 0.15) * emergence;
   });
 
   const handlePointerOver = (e: ThreeEvent<PointerEvent>) => {
@@ -225,7 +195,6 @@ export function Sun({
 
       <mesh geometry={innerCoronaGeo} material={innerCoronaMaterial} />
       <mesh geometry={outerCoronaGeo} material={outerCoronaMaterial} />
-      <mesh ref={flareRef} geometry={flareGeo} material={flareMaterial} />
 
       {isHovered && !hasActiveSelection && !isMobile && (
         <Html

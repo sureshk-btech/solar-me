@@ -7,6 +7,7 @@ import type { CelestialBodyConfig, SiteConfig } from '../types/orbit';
 interface UseCameraTransitionOptions {
   activePlanet: CelestialBodyConfig | null;
   overviewCamera: SiteConfig['overviewCamera'];
+  overviewResetKey: number;
   bodyPositionsRef: React.MutableRefObject<Record<string, THREE.Vector3>>;
   controlsRef: React.RefObject<OrbitControlsImpl | null>;
   flightIntensityRef: React.MutableRefObject<number>;
@@ -63,6 +64,7 @@ function computePlanetFraming(
 export function useCameraTransition({
   activePlanet,
   overviewCamera,
+  overviewResetKey,
   bodyPositionsRef,
   controlsRef,
   flightIntensityRef,
@@ -92,6 +94,7 @@ export function useCameraTransition({
   const pointerOffsetRef = useRef({ x: 0, y: 0 });
   const prevTargetKeyRef = useRef<string | null>(null);
   const prevIntroCompleteRef = useRef<boolean>(introComplete);
+  const prevResetKeyRef = useRef<number>(overviewResetKey);
 
   useEffect(() => {
     const onPointerMove = (e: PointerEvent) => {
@@ -107,15 +110,17 @@ export function useCameraTransition({
   useEffect(() => {
     const nextKey = activePlanet ? activePlanet.id : '__overview__';
     const introJustFinished = !prevIntroCompleteRef.current && introComplete;
+    const explicitOverviewReset = prevResetKeyRef.current !== overviewResetKey;
     prevIntroCompleteRef.current = introComplete;
+    prevResetKeyRef.current = overviewResetKey;
 
     if (prevTargetKeyRef.current === null) {
       prevTargetKeyRef.current = nextKey;
       if (!activePlanet && !introComplete) return;
-      if (!activePlanet && introComplete && !introJustFinished) return;
+      if (!activePlanet && introComplete && !introJustFinished && !explicitOverviewReset) return;
     }
 
-    if (prevTargetKeyRef.current === nextKey && !introJustFinished) {
+    if (prevTargetKeyRef.current === nextKey && !introJustFinished && !explicitOverviewReset) {
       return;
     }
 
@@ -133,12 +138,14 @@ export function useCameraTransition({
       ? 0.3
       : introJustFinished && !activePlanet
         ? 1.15
-        : activePlanet
-          ? activePlanet.animation.transitionDuration
-          : 2.35;
+        : explicitOverviewReset && !activePlanet
+          ? 1.5
+          : activePlanet
+            ? activePlanet.animation.transitionDuration
+            : 2.35;
     isAnimatingRef.current = true;
     onTransitionStateChange?.(true);
-  }, [activePlanet, camera, controlsRef, introComplete, onTransitionStateChange, reducedMotion]);
+  }, [activePlanet, camera, controlsRef, introComplete, onTransitionStateChange, overviewResetKey, reducedMotion]);
 
   useFrame((_, delta) => {
     const dt = Math.min(delta, 0.05);

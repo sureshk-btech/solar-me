@@ -58,6 +58,7 @@ export function App() {
     shouldStartWithIntro(Boolean(activePlanet), reducedMotion) ? 0 : 1,
   );
   const [soundEnabled, setSoundEnabled] = useState(false);
+  const [overviewResetKey, setOverviewResetKey] = useState(0);
 
   const effectiveIntroActive = introActive && !reducedMotion;
   const effectiveIntroProgress = reducedMotion ? 1 : introProgress;
@@ -129,12 +130,17 @@ export function App() {
     }
   }, []);
 
+  const handleReturnOverview = useCallback(() => {
+    returnToOverview();
+    setOverviewResetKey((k) => k + 1);
+  }, [returnToOverview]);
+
   const handleReplayIntro = useCallback(() => {
     if (reducedMotion) return;
-    returnToOverview();
+    handleReturnOverview();
     setIntroProgress(0);
     setIntroActive(true);
-  }, [reducedMotion, returnToOverview]);
+  }, [handleReturnOverview, reducedMotion]);
 
   const handleSelectPlanet = useCallback(
     (id: string) => {
@@ -177,6 +183,7 @@ export function App() {
         bodies={bodies}
         site={site}
         activePlanet={activePlanet}
+        overviewResetKey={overviewResetKey}
         hoveredId={hoveredId}
         introProgress={effectiveIntroProgress}
         introComplete={!effectiveIntroActive}
@@ -205,7 +212,7 @@ export function App() {
             soundEnabled={soundEnabled}
             onSelect={handleSelectPlanet}
             onHover={setHoveredId}
-            onReturnOverview={returnToOverview}
+            onReturnOverview={handleReturnOverview}
             onToggleSound={handleToggleSound}
             onReplayIntro={handleReplayIntro}
           />

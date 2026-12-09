@@ -32,10 +32,10 @@ function createRadialDiskGeometry(
   return geo;
 }
 
-// Permanently anchored ~195 units out in deep space beyond Pluto's outer sector
-const BLACK_HOLE_POSITION: [number, number, number] = [-118, 34, -152];
-const BLACK_HOLE_ROTATION: [number, number, number] = [0.24, 0.38, -0.2];
-const BLACK_HOLE_SCALE = 1.08;
+// Permanently anchored ~215 units from the default overview camera in the far upper-right deep sky
+const BLACK_HOLE_POSITION: [number, number, number] = [76, -21, -168];
+const BLACK_HOLE_ROTATION: [number, number, number] = [0.22, -0.34, 0.18];
+const BLACK_HOLE_SCALE = 0.94;
 
 /**
  * Permanently stationary Gargantua-inspired relativistic black hole in deep space.
@@ -55,12 +55,12 @@ export function BlackHole({ reducedMotion }: BlackHoleProps) {
     diskMat,
     haloMat,
   } = useMemo(() => {
-    const horizonRadius = 5.4;
+    const horizonRadius = 5.9;
 
     const cGeo = new THREE.SphereGeometry(horizonRadius, 40, 40);
-    const dGeo = createRadialDiskGeometry(horizonRadius * 1.18, horizonRadius * 4.4, 112);
-    const lGeo = createRadialDiskGeometry(horizonRadius * 1.06, horizonRadius * 2.25, 96);
-    const hGeo = new THREE.PlaneGeometry(horizonRadius * 6.5, horizonRadius * 6.5);
+    const dGeo = createRadialDiskGeometry(horizonRadius * 1.28, horizonRadius * 4.5, 112);
+    const lGeo = createRadialDiskGeometry(horizonRadius * 1.14, horizonRadius * 2.25, 96);
+    const hGeo = new THREE.PlaneGeometry(horizonRadius * 6.4, horizonRadius * 6.4);
 
     const cMat = new THREE.MeshBasicMaterial({
       color: '#000000',
