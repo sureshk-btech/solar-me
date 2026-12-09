@@ -72,4 +72,4 @@ export const config = {
     windowSize: 900,
     windowLimit: 5,
   },
-} as const;
+};

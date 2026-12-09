@@ -37,4 +37,4 @@ export default async function handler(): Promise<Response> {
 export const config = {
   path: '/api/health',
   method: 'GET',
-} as const;
+};
