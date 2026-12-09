@@ -32,7 +32,7 @@ export interface MailSender {
     subject: string;
     text: string;
     html: string;
-  }) => Promise<{ id?: string; error?: string }>;
+  }) => Promise<{ id?: string; error?: string; errorCode?: string }>;
 }
 
 export interface ContactTransportConfig {
@@ -49,6 +49,7 @@ export interface ContactProcessResult {
   body: {
     ok: boolean;
     message: string;
+    errorCode?: string;
     errors?: Record<string, string>;
   };
 }
@@ -62,32 +63,77 @@ export function escapeHtml(input: string): string {
     .replaceAll("'", '&#39;');
 }
 
+interface SmtpLikeError {
+  code?: string;
+  responseCode?: number;
+  command?: string;
+  message?: string;
+}
+
 function createGmailSender(user: string, appPassword: string): MailSender {
-  const transporter = nodemailer.createTransport({
-    host: 'smtp.gmail.com',
-    port: 465,
-    secure: true,
-    auth: {
-      user,
-      pass: appPassword.replace(/\s+/g, ''),
-    },
-  });
+  const cleanedPass = appPassword.replace(/\s+/g, '');
+
+  const buildTransport = (port: 465 | 587) =>
+    nodemailer.createTransport({
+      host: 'smtp.gmail.com',
+      port,
+      secure: port === 465,
+      requireTLS: port === 587,
+      connectionTimeout: 10000,
+      greetingTimeout: 10000,
+      socketTimeout: 15000,
+      auth: {
+        user,
+        pass: cleanedPass,
+      },
+    });
 
   return {
     send: async (params) => {
+      const mailOptions = {
+        from: params.from,
+        to: params.to,
+        replyTo: params.replyTo,
+        subject: params.subject,
+        text: params.text,
+        html: params.html,
+      };
+
       try {
-        const info = await transporter.sendMail({
-          from: params.from,
-          to: params.to,
-          replyTo: params.replyTo,
-          subject: params.subject,
-          text: params.text,
-          html: params.html,
-        });
+        const info = await buildTransport(465).sendMail(mailOptions);
         return { id: info.messageId };
-      } catch (err) {
-        const msg = err instanceof Error ? err.message : 'Gmail SMTP delivery failed.';
-        return { error: msg };
+      } catch (primaryErr) {
+        const errObj = (primaryErr ?? {}) as SmtpLikeError;
+        const primaryCode = errObj.code || (errObj.responseCode ? `SMTP_${errObj.responseCode}` : 'SMTP_ERROR');
+
+        // Retry over port 587 STARTTLS if port 465 hit a socket/connection timeout
+        if (primaryCode === 'ETIMEDOUT' || primaryCode === 'ESOCKET' || primaryCode === 'ECONNECTION') {
+          try {
+            const info = await buildTransport(587).sendMail(mailOptions);
+            return { id: info.messageId };
+          } catch (fallbackErr) {
+            const fbObj = (fallbackErr ?? {}) as SmtpLikeError;
+            const fbCode = fbObj.code || (fbObj.responseCode ? `SMTP_${fbObj.responseCode}` : 'SMTP_ERROR');
+            console.error('[contact] Gmail SMTP 465 & 587 failed:', {
+              code: fbObj.code,
+              responseCode: fbObj.responseCode,
+              command: fbObj.command,
+              message: fbObj.message,
+            });
+            return { error: fbObj.message || 'Gmail SMTP delivery failed.', errorCode: fbCode };
+          }
+        }
+
+        console.error('[contact] Gmail SMTP failed:', {
+          code: errObj.code,
+          responseCode: errObj.responseCode,
+          command: errObj.command,
+          message: errObj.message,
+        });
+        return {
+          error: errObj.message || 'Gmail SMTP delivery failed.',
+          errorCode: primaryCode,
+        };
       }
     },
   };
@@ -275,12 +321,17 @@ export async function processContactSubmission(
     });
 
     if (result.error) {
+      console.error('[contact] Email provider error:', {
+        errorCode: result.errorCode ?? 'PROVIDER_ERROR',
+        message: result.error,
+      });
       return {
         status: 502,
         body: {
           ok: false,
           message:
             'The email service could not deliver your message right now. Please try again shortly.',
+          errorCode: result.errorCode ?? 'PROVIDER_ERROR',
         },
       };
     }
