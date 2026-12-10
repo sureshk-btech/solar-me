@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef } from 'react';
-import { useFrame } from '@react-three/fiber';
+import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import {
   ACCRETION_DISK_FRAGMENT_SHADER,
@@ -32,10 +32,14 @@ function createRadialDiskGeometry(
   return geo;
 }
 
-// Permanently anchored ~215 units from the default overview camera in the far upper-right deep sky
-const BLACK_HOLE_POSITION: [number, number, number] = [76, -21, -168];
+// Permanently anchored in deep space in the upper-right sky (aspect-matched so portrait phones/tablets frame it cleanly)
+const DESKTOP_BLACK_HOLE_POSITION: [number, number, number] = [76, -21, -168];
+const PORTRAIT_TABLET_POSITION: [number, number, number] = [34, -22, -166];
+const PORTRAIT_MOBILE_POSITION: [number, number, number] = [16, -23, -165];
 const BLACK_HOLE_ROTATION: [number, number, number] = [0.22, -0.34, 0.18];
-const BLACK_HOLE_SCALE = 0.94;
+const DESKTOP_BLACK_HOLE_SCALE = 0.94;
+const PORTRAIT_TABLET_SCALE = 1.02;
+const PORTRAIT_MOBILE_SCALE = 1.12;
 
 /**
  * Permanently stationary Gargantua-inspired relativistic black hole in deep space.
@@ -45,6 +49,23 @@ const BLACK_HOLE_SCALE = 0.94;
  */
 export function BlackHole({ reducedMotion }: BlackHoleProps) {
   const haloMeshRef = useRef<THREE.Mesh>(null);
+  const { size } = useThree();
+
+  const aspect = size.width / Math.max(1, size.height);
+  const isPortraitMobile = aspect < 0.72;
+  const isPortraitTablet = !isPortraitMobile && aspect < 1.0;
+
+  const position = isPortraitMobile
+    ? PORTRAIT_MOBILE_POSITION
+    : isPortraitTablet
+      ? PORTRAIT_TABLET_POSITION
+      : DESKTOP_BLACK_HOLE_POSITION;
+
+  const scale = isPortraitMobile
+    ? PORTRAIT_MOBILE_SCALE
+    : isPortraitTablet
+      ? PORTRAIT_TABLET_SCALE
+      : DESKTOP_BLACK_HOLE_SCALE;
 
   const {
     coreGeo,
@@ -127,8 +148,8 @@ export function BlackHole({ reducedMotion }: BlackHoleProps) {
 
   return (
     <group
-      position={BLACK_HOLE_POSITION}
-      scale={BLACK_HOLE_SCALE}
+      position={position}
+      scale={scale}
       name="distant-black-hole"
     >
       {/* Fixed 3D tilted accretion structure — viewing angle changes naturally as you explore */}
