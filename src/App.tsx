@@ -59,6 +59,8 @@ export function App() {
   );
   const [soundEnabled, setSoundEnabled] = useState(false);
   const [overviewResetKey, setOverviewResetKey] = useState(0);
+  const [isSheetMinimized, setIsSheetMinimized] = useState(false);
+  const isCompactViewport = viewport.isMobile || viewport.isTablet;
 
   const effectiveIntroActive = introActive && !reducedMotion;
   const effectiveIntroProgress = reducedMotion ? 1 : introProgress;
@@ -131,6 +133,7 @@ export function App() {
   }, []);
 
   const handleReturnOverview = useCallback(() => {
+    setIsSheetMinimized(false);
     returnToOverview();
     setOverviewResetKey((k) => k + 1);
   }, [returnToOverview]);
@@ -147,10 +150,15 @@ export function App() {
       if (introActive) {
         handleSkipIntro();
       }
+      setIsSheetMinimized(false);
       selectPlanet(id);
     },
     [handleSkipIntro, introActive, selectPlanet],
   );
+
+  const handleToggleSheetMinimized = useCallback(() => {
+    setIsSheetMinimized((prev) => !prev);
+  }, []);
 
   const handleToggleSound = useCallback(async () => {
     const next = !soundEnabled;
@@ -190,6 +198,7 @@ export function App() {
         reducedMotion={reducedMotion}
         isMobile={viewport.isMobile}
         isTablet={viewport.isTablet}
+        isSheetMinimized={isCompactViewport && isSheetMinimized}
         onSelect={handleSelectPlanet}
         onHover={setHoveredId}
       />
@@ -254,6 +263,9 @@ export function App() {
             education={education}
             socialLinks={socialLinks}
             reducedMotion={reducedMotion}
+            isCompact={isCompactViewport}
+            isMinimized={isCompactViewport && isSheetMinimized}
+            onToggleMinimized={handleToggleSheetMinimized}
             onSelectPrevious={selectPrevious}
             onSelectNext={selectNext}
             onSelectPlanet={handleSelectPlanet}

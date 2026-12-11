@@ -43,12 +43,20 @@ export interface SurfaceConfig {
   ringColorOuter?: string;
 }
 
+export interface MobileCameraConfig {
+  elevationAngleDeg: number;
+  azimuthOffset?: number;
+  fillRatio: number;
+  visualRadiusMultiplier: number;
+}
+
 export interface CameraConfig {
   distanceMultiplier: number;
   elevation: number;
   azimuthOffset: number;
   panelSide: 'right' | 'left';
   targetOffsetX: number;
+  mobile?: MobileCameraConfig;
 }
 
 export interface AnimationConfig {

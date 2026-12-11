@@ -21,6 +21,7 @@ interface SolarSystemSceneProps {
   reducedMotion: boolean;
   isMobile: boolean;
   isTablet: boolean;
+  isSheetMinimized: boolean;
   onSelect: (id: string) => void;
   onHover: (id: string | null) => void;
   onTransitionStateChange?: (isTransitioning: boolean) => void;
@@ -37,6 +38,7 @@ interface SceneRigProps {
   reducedMotion: boolean;
   isMobile: boolean;
   isTablet: boolean;
+  isSheetMinimized: boolean;
   onSelect: (id: string) => void;
   onHover: (id: string | null) => void;
   onTransitionStateChange?: (isTransitioning: boolean) => void;
@@ -53,6 +55,7 @@ function SceneRig({
   reducedMotion,
   isMobile,
   isTablet,
+  isSheetMinimized,
   onSelect,
   onHover,
   onTransitionStateChange,
@@ -60,6 +63,7 @@ function SceneRig({
   const controlsRef = useRef<OrbitControlsImpl | null>(null);
   const bodyPositionsRef = useRef<Record<string, THREE.Vector3>>({});
   const flightIntensityRef = useRef(0);
+  const isCompact = isMobile || isTablet;
 
   useCameraTransition({
     activePlanet,
@@ -72,6 +76,7 @@ function SceneRig({
     introComplete,
     isMobile,
     isTablet,
+    isSheetMinimized,
     reducedMotion,
     onTransitionStateChange,
   });
@@ -80,7 +85,9 @@ function SceneRig({
     ? activePlanet.size * (activePlanet.surface.hasRings ? 3.2 : 2.15)
     : 12;
   const maxDistance = activePlanet
-    ? Math.max(12, activePlanet.size * 9.5)
+    ? isCompact
+      ? Math.max(24, activePlanet.size * (activePlanet.surface.hasRings ? 32 : 22))
+      : Math.max(12, activePlanet.size * 9.5)
     : 90;
   const minPolarAngle = activePlanet ? 0.14 : 0.28;
   const maxPolarAngle = activePlanet ? Math.PI - 0.14 : Math.PI / 2 - 0.06;

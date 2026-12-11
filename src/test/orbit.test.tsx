@@ -31,6 +31,12 @@ describe('ORBIT JSON data architecture', () => {
       expect(body.content.headline.length).toBeGreaterThan(0);
       expect(body.content.quote.length).toBeGreaterThan(0);
       expect(body.content.supportingCopy.length).toBeGreaterThan(0);
+      expect(body.camera.mobile).toBeDefined();
+      expect(body.camera.mobile!.elevationAngleDeg).toBeGreaterThanOrEqual(14);
+      expect(body.camera.mobile!.elevationAngleDeg).toBeLessThanOrEqual(35);
+      expect(body.camera.mobile!.fillRatio).toBeGreaterThan(0.4);
+      expect(body.camera.mobile!.fillRatio).toBeLessThanOrEqual(0.9);
+      expect(body.camera.mobile!.visualRadiusMultiplier).toBeGreaterThanOrEqual(1);
     }
   });
 
@@ -154,6 +160,56 @@ describe('PlanetContent rendering', () => {
     );
     expect(screen.queryByRole('link', { name: /GitHub/i })).not.toBeInTheDocument();
     expect(screen.getByTestId('contact-form')).toBeInTheDocument();
+  });
+
+  it('supports minimizing and expanding the story card on compact mobile viewports', async () => {
+    const user = userEvent.setup();
+    const onToggleMinimized = vi.fn();
+    const saturn = bodies.find((b) => b.id === 'saturn')!;
+
+    const { rerender } = render(
+      <PlanetContent
+        planet={saturn}
+        site={site}
+        education={{ degree: '', institution: '', graduationYear: '' }}
+        socialLinks={[]}
+        reducedMotion
+        isCompact
+        isMinimized={false}
+        onToggleMinimized={onToggleMinimized}
+        onSelectPrevious={vi.fn()}
+        onSelectNext={vi.fn()}
+        onSelectPlanet={vi.fn()}
+      />,
+    );
+
+    const toggleBtn = screen.getByTestId('planet-sheet-toggle');
+    expect(toggleBtn).toHaveAttribute('aria-expanded', 'true');
+    expect(screen.getByText('Beyond the Code')).toBeInTheDocument();
+
+    await user.click(toggleBtn);
+    expect(onToggleMinimized).toHaveBeenCalledTimes(1);
+
+    rerender(
+      <PlanetContent
+        planet={saturn}
+        site={site}
+        education={{ degree: '', institution: '', graduationYear: '' }}
+        socialLinks={[]}
+        reducedMotion
+        isCompact
+        isMinimized
+        onToggleMinimized={onToggleMinimized}
+        onSelectPrevious={vi.fn()}
+        onSelectNext={vi.fn()}
+        onSelectPlanet={vi.fn()}
+      />,
+    );
+
+    expect(screen.getByTestId('planet-sheet-toggle')).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.queryByText(/Collecting photographs/i)).not.toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: /Expand Saturn story/i }));
+    expect(onToggleMinimized).toHaveBeenCalledTimes(2);
   });
 });
 

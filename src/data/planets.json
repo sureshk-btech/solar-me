@@ -29,7 +29,13 @@
       "elevation": 1.1,
       "azimuthOffset": 0.32,
       "panelSide": "right",
-      "targetOffsetX": 2.4
+      "targetOffsetX": 2.4,
+      "mobile": {
+        "elevationAngleDeg": 16,
+        "azimuthOffset": 0.34,
+        "fillRatio": 0.56,
+        "visualRadiusMultiplier": 1.24
+      }
     },
     "animation": {
       "transitionDuration": 2.4,
@@ -74,7 +80,13 @@
       "elevation": 0.42,
       "azimuthOffset": 0.55,
       "panelSide": "right",
-      "targetOffsetX": 0.85
+      "targetOffsetX": 0.85,
+      "mobile": {
+        "elevationAngleDeg": 20,
+        "azimuthOffset": 0.58,
+        "fillRatio": 0.54,
+        "visualRadiusMultiplier": 1.08
+      }
     },
     "animation": {
       "transitionDuration": 2.3,
@@ -127,7 +139,13 @@
       "elevation": 0.52,
       "azimuthOffset": 0.46,
       "panelSide": "right",
-      "targetOffsetX": 1.15
+      "targetOffsetX": 1.15,
+      "mobile": {
+        "elevationAngleDeg": 22,
+        "azimuthOffset": 0.5,
+        "fillRatio": 0.55,
+        "visualRadiusMultiplier": 1.12
+      }
     },
     "animation": {
       "transitionDuration": 2.45,
@@ -196,7 +214,13 @@
       "elevation": 0.58,
       "azimuthOffset": 0.48,
       "panelSide": "right",
-      "targetOffsetX": 1.3
+      "targetOffsetX": 1.3,
+      "mobile": {
+        "elevationAngleDeg": 25,
+        "azimuthOffset": 0.56,
+        "fillRatio": 0.54,
+        "visualRadiusMultiplier": 1.24
+      }
     },
     "animation": {
       "transitionDuration": 2.5,
@@ -242,7 +266,13 @@
       "elevation": 0.48,
       "azimuthOffset": 0.52,
       "panelSide": "right",
-      "targetOffsetX": 1.05
+      "targetOffsetX": 1.05,
+      "mobile": {
+        "elevationAngleDeg": 21,
+        "azimuthOffset": 0.54,
+        "fillRatio": 0.54,
+        "visualRadiusMultiplier": 1.1
+      }
     },
     "animation": {
       "transitionDuration": 2.6,
@@ -328,7 +358,13 @@
       "elevation": 0.85,
       "azimuthOffset": 0.46,
       "panelSide": "right",
-      "targetOffsetX": 2.0
+      "targetOffsetX": 2.0,
+      "mobile": {
+        "elevationAngleDeg": 19,
+        "azimuthOffset": 0.48,
+        "fillRatio": 0.55,
+        "visualRadiusMultiplier": 1.15
+      }
     },
     "animation": {
       "transitionDuration": 2.8,
@@ -389,7 +425,13 @@
       "elevation": 1.45,
       "azimuthOffset": 0.56,
       "panelSide": "right",
-      "targetOffsetX": 1.9
+      "targetOffsetX": 1.9,
+      "mobile": {
+        "elevationAngleDeg": 29,
+        "azimuthOffset": 0.62,
+        "fillRatio": 0.82,
+        "visualRadiusMultiplier": 2.45
+      }
     },
     "animation": {
       "transitionDuration": 3.0,
@@ -444,7 +486,13 @@
       "elevation": 0.65,
       "azimuthOffset": 0.45,
       "panelSide": "right",
-      "targetOffsetX": 1.55
+      "targetOffsetX": 1.55,
+      "mobile": {
+        "elevationAngleDeg": 23,
+        "azimuthOffset": 0.5,
+        "fillRatio": 0.54,
+        "visualRadiusMultiplier": 1.12
+      }
     },
     "animation": {
       "transitionDuration": 3.1,
@@ -491,7 +539,13 @@
       "elevation": 0.42,
       "azimuthOffset": 0.48,
       "panelSide": "right",
-      "targetOffsetX": 0.78
+      "targetOffsetX": 0.78,
+      "mobile": {
+        "elevationAngleDeg": 24,
+        "azimuthOffset": 0.52,
+        "fillRatio": 0.54,
+        "visualRadiusMultiplier": 1.1
+      }
     },
     "animation": {
       "transitionDuration": 3.2,

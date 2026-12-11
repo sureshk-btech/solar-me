@@ -1,8 +1,10 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowUpRight,
+  ChevronDown,
   ChevronLeft,
   ChevronRight,
+  ChevronUp,
   GraduationCap,
   Mail,
 } from 'lucide-react';
@@ -21,6 +23,9 @@ interface PlanetContentProps {
   education: EducationConfig;
   socialLinks: SocialLinkConfig[];
   reducedMotion: boolean;
+  isCompact?: boolean;
+  isMinimized?: boolean;
+  onToggleMinimized?: () => void;
   onSelectPrevious: () => void;
   onSelectNext: () => void;
   onSelectPlanet: (id: string) => void;
@@ -32,6 +37,9 @@ export function PlanetContent({
   education,
   socialLinks,
   reducedMotion,
+  isCompact = false,
+  isMinimized = false,
+  onToggleMinimized,
   onSelectPrevious,
   onSelectNext,
   onSelectPlanet,
@@ -42,24 +50,35 @@ export function PlanetContent({
   );
 
   const panelVariants = {
-    initial: reducedMotion ? { opacity: 0 } : { opacity: 0, x: 34, filter: 'blur(6px)' },
+    initial: reducedMotion
+      ? { opacity: 0 }
+      : isCompact
+        ? { opacity: 0, y: 24, filter: 'blur(4px)' }
+        : { opacity: 0, x: 34, filter: 'blur(6px)' },
     animate: {
       opacity: 1,
       x: 0,
+      y: 0,
       filter: 'blur(0px)',
       transition: {
-        duration: reducedMotion ? 0.25 : 0.78,
-        delay: reducedMotion ? 0 : 0.45,
+        duration: reducedMotion ? 0.25 : 0.72,
+        delay: reducedMotion ? 0 : 0.42,
         ease: [0.22, 1, 0.36, 1] as const,
       },
     },
     exit: reducedMotion
       ? { opacity: 0, transition: { duration: 0.2 } }
-      : {
-          opacity: 0,
-          x: 24,
-          transition: { duration: 0.32, ease: [0.22, 1, 0.36, 1] as const },
-        },
+      : isCompact
+        ? {
+            opacity: 0,
+            y: 18,
+            transition: { duration: 0.28, ease: [0.22, 1, 0.36, 1] as const },
+          }
+        : {
+            opacity: 0,
+            x: 24,
+            transition: { duration: 0.32, ease: [0.22, 1, 0.36, 1] as const },
+          },
   };
 
   return (
@@ -67,7 +86,7 @@ export function PlanetContent({
       {planet && (
         <motion.aside
           key={planet.id}
-          className={`planet-sheet ${planet.content.minimal ? 'planet-sheet--minimal' : ''} ${planet.content.cinematicMood ? 'planet-sheet--cinematic' : ''}`}
+          className={`planet-sheet ${planet.content.minimal ? 'planet-sheet--minimal' : ''} ${planet.content.cinematicMood ? 'planet-sheet--cinematic' : ''} ${isMinimized ? 'is-minimized' : ''}`}
           style={{ ['--planet-accent' as string]: planet.accentColor }}
           variants={panelVariants}
           initial="initial"
@@ -78,12 +97,24 @@ export function PlanetContent({
         >
           <div className="planet-sheet__scroll">
             <div className="planet-sheet__meta">
-              <div className="planet-sheet__telemetry">
-                <span className="planet-sheet__planet-name">{planet.name}</span>
-                {planet.content.coordinates && (
-                  <span className="planet-sheet__coords">{planet.content.coordinates}</span>
-                )}
-              </div>
+              {isCompact && isMinimized && onToggleMinimized ? (
+                <button
+                  type="button"
+                  className="planet-sheet__telemetry planet-sheet__telemetry--expand"
+                  onClick={onToggleMinimized}
+                  aria-label={`Expand ${planet.name} story`}
+                >
+                  <span className="planet-sheet__planet-name">{planet.name}</span>
+                  <span className="planet-sheet__coords">{planet.content.headline}</span>
+                </button>
+              ) : (
+                <div className="planet-sheet__telemetry">
+                  <span className="planet-sheet__planet-name">{planet.name}</span>
+                  {planet.content.coordinates && (
+                    <span className="planet-sheet__coords">{planet.content.coordinates}</span>
+                  )}
+                </div>
+              )}
 
               <div className="planet-sheet__steppers">
                 <button
@@ -104,8 +135,28 @@ export function PlanetContent({
                 >
                   <ChevronRight size={15} strokeWidth={1.7} aria-hidden="true" />
                 </button>
+                {isCompact && onToggleMinimized && (
+                  <button
+                    type="button"
+                    className="stepper-btn stepper-btn--toggle"
+                    onClick={onToggleMinimized}
+                    aria-expanded={!isMinimized}
+                    aria-label={isMinimized ? 'Expand story card' : 'Minimize story card to view planet'}
+                    title={isMinimized ? 'Expand story' : 'View planet'}
+                    data-testid="planet-sheet-toggle"
+                  >
+                    {isMinimized ? (
+                      <ChevronUp size={15} strokeWidth={1.8} aria-hidden="true" />
+                    ) : (
+                      <ChevronDown size={15} strokeWidth={1.8} aria-hidden="true" />
+                    )}
+                  </button>
+                )}
               </div>
             </div>
+
+            {!isMinimized && (
+              <>
 
             <h2 className="planet-sheet__headline">{planet.content.headline}</h2>
 
@@ -219,6 +270,8 @@ export function PlanetContent({
               <section className="planet-sheet__section">
                 <ContactForm config={site.contact} accentColor={planet.accentColor} />
               </section>
+            )}
+              </>
             )}
           </div>
         </motion.aside>

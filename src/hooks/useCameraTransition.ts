@@ -15,6 +15,7 @@ interface UseCameraTransitionOptions {
   introComplete: boolean;
   isMobile: boolean;
   isTablet: boolean;
+  isSheetMinimized: boolean;
   reducedMotion: boolean;
   onTransitionStateChange?: (isTransitioning: boolean) => void;
 }
@@ -27,38 +28,72 @@ function computePlanetFraming(
   planet: CelestialBodyConfig,
   bodyPos: THREE.Vector3,
   isCompact: boolean,
+  aspect: number,
+  fovDeg: number,
   outPos: THREE.Vector3,
   outTarget: THREE.Vector3,
 ) {
-  const distance = planet.size * planet.camera.distanceMultiplier * (isCompact ? 1.38 : 1);
-  const elevation = planet.camera.elevation * (isCompact ? 1.25 : 1);
+  const desktopDistance = planet.size * planet.camera.distanceMultiplier;
 
   // Frame from a sunlit three-quarter angle (~65% illuminated disk, 35% dramatic terminator)
   let dir: THREE.Vector3;
+  const activeAzimuth =
+    isCompact && planet.camera.mobile?.azimuthOffset !== undefined
+      ? planet.camera.mobile.azimuthOffset
+      : planet.camera.azimuthOffset;
+
   if (planet.isStar) {
-    dir = new THREE.Vector3(0.35, 0.14, 1).normalize();
+    dir = new THREE.Vector3(isCompact ? 0.38 : 0.35, 0, 1).normalize();
   } else {
     // Point roughly sunward + azimuth offset so the camera views the sunlit face & atmospheric crescent
     const sunwardAngle = Math.atan2(-bodyPos.z, -bodyPos.x);
-    const viewAngle = sunwardAngle + 0.72 + planet.camera.azimuthOffset * 0.45;
+    const viewAngle = sunwardAngle + 0.72 + activeAzimuth * 0.45;
     dir = new THREE.Vector3(Math.cos(viewAngle), 0, Math.sin(viewAngle)).normalize();
   }
 
-  outPos.copy(bodyPos).addScaledVector(dir, distance);
-  outPos.y += elevation;
+  if (isCompact) {
+    const mobileCfg = planet.camera.mobile;
+    const elevationDeg = mobileCfg?.elevationAngleDeg ?? (planet.surface.hasRings ? 28 : 22);
+    const fillRatio = mobileCfg?.fillRatio ?? (planet.surface.hasRings ? 0.8 : 0.55);
+    const visualRadiusMult =
+      mobileCfg?.visualRadiusMultiplier ?? (planet.surface.hasRings ? 2.42 : 1.12);
 
-  // Compute camera-right vector so the planet sits gracefully beside the floating story sheet
+    const safeAspect = Math.max(0.4, aspect);
+    const tanHalfV = Math.tan(THREE.MathUtils.degToRad(fovDeg * 0.5));
+    const tanHalfH = tanHalfV * safeAspect;
+    const pitchRad = THREE.MathUtils.degToRad(elevationDeg);
+
+    const visualRadius = planet.size * visualRadiusMult;
+    const verticalHalfExtent = planet.surface.hasRings
+      ? Math.max(planet.size * 1.18, visualRadius * Math.sin(pitchRad) * 1.12)
+      : visualRadius;
+
+    // Fit both horizontal screen width and the open upper sky stage above the compact bottom card
+    const dWidth = visualRadius / (fillRatio * tanHalfH);
+    const dHeight = verticalHalfExtent / (0.34 * tanHalfV);
+    const distance = Math.max(dWidth, dHeight, desktopDistance * 1.15);
+
+    const horizDist = distance * Math.cos(pitchRad);
+    const vertDist = distance * Math.sin(pitchRad);
+
+    outPos.copy(bodyPos).addScaledVector(dir, horizDist);
+    outPos.y += vertDist;
+
+    // Keep OrbitControls target on the planet's exact center; vertical stage framing uses camera.setViewOffset
+    outTarget.copy(bodyPos);
+    return;
+  }
+
+  // Desktop framing: planet gracefully offset beside the right-hand editorial sheet
+  outPos.copy(bodyPos).addScaledVector(dir, desktopDistance);
+  outPos.y += planet.camera.elevation;
+
   const forward = new THREE.Vector3().subVectors(bodyPos, outPos).normalize();
   const right = new THREE.Vector3().crossVectors(forward, THREE.Object3D.DEFAULT_UP).normalize();
 
   outTarget.copy(bodyPos);
-  if (isCompact) {
-    // Frame planet cleanly in upper 44% on mobile/tablet so bottom drawer never hides it
-    outTarget.y -= planet.size * (planet.surface.hasRings ? 1.35 : 1.05);
-  } else {
-    const offsetSign = planet.camera.panelSide === 'right' ? 1 : -1;
-    outTarget.addScaledVector(right, planet.camera.targetOffsetX * offsetSign);
-  }
+  const offsetSign = planet.camera.panelSide === 'right' ? 1 : -1;
+  outTarget.addScaledVector(right, planet.camera.targetOffsetX * offsetSign);
 }
 
 export function useCameraTransition({
@@ -72,10 +107,11 @@ export function useCameraTransition({
   introComplete,
   isMobile,
   isTablet,
+  isSheetMinimized,
   reducedMotion,
   onTransitionStateChange,
 }: UseCameraTransitionOptions) {
-  const { camera } = useThree();
+  const { camera, size } = useThree();
   const isCompact = isMobile || isTablet;
 
   const isAnimatingRef = useRef(false);
@@ -95,6 +131,9 @@ export function useCameraTransition({
   const prevTargetKeyRef = useRef<string | null>(null);
   const prevIntroCompleteRef = useRef<boolean>(introComplete);
   const prevResetKeyRef = useRef<number>(overviewResetKey);
+  const prevCompactRef = useRef<boolean>(isCompact);
+  const viewOffsetFractionRef = useRef(0);
+  const appliedViewOffsetRef = useRef({ w: 0, h: 0, offsetY: 0, active: false });
 
   useEffect(() => {
     const onPointerMove = (e: PointerEvent) => {
@@ -108,11 +147,21 @@ export function useCameraTransition({
   }, []);
 
   useEffect(() => {
+    return () => {
+      if (camera instanceof THREE.PerspectiveCamera) {
+        camera.clearViewOffset();
+      }
+    };
+  }, [camera]);
+
+  useEffect(() => {
     const nextKey = activePlanet ? activePlanet.id : '__overview__';
     const introJustFinished = !prevIntroCompleteRef.current && introComplete;
     const explicitOverviewReset = prevResetKeyRef.current !== overviewResetKey;
+    const layoutModeChanged = prevCompactRef.current !== isCompact && Boolean(activePlanet);
     prevIntroCompleteRef.current = introComplete;
     prevResetKeyRef.current = overviewResetKey;
+    prevCompactRef.current = isCompact;
 
     if (prevTargetKeyRef.current === null) {
       prevTargetKeyRef.current = nextKey;
@@ -120,7 +169,12 @@ export function useCameraTransition({
       if (!activePlanet && introComplete && !introJustFinished && !explicitOverviewReset) return;
     }
 
-    if (prevTargetKeyRef.current === nextKey && !introJustFinished && !explicitOverviewReset) {
+    if (
+      prevTargetKeyRef.current === nextKey &&
+      !introJustFinished &&
+      !explicitOverviewReset &&
+      !layoutModeChanged
+    ) {
       return;
     }
 
@@ -136,20 +190,64 @@ export function useCameraTransition({
     elapsedRef.current = 0;
     durationRef.current = reducedMotion
       ? 0.3
-      : introJustFinished && !activePlanet
-        ? 1.15
-        : explicitOverviewReset && !activePlanet
-          ? 1.5
-          : activePlanet
-            ? activePlanet.animation.transitionDuration
-            : 2.35;
+      : layoutModeChanged
+        ? 0.75
+        : introJustFinished && !activePlanet
+          ? 1.15
+          : explicitOverviewReset && !activePlanet
+            ? 1.5
+            : activePlanet
+              ? activePlanet.animation.transitionDuration
+              : 2.35;
     isAnimatingRef.current = true;
     onTransitionStateChange?.(true);
-  }, [activePlanet, camera, controlsRef, introComplete, onTransitionStateChange, overviewResetKey, reducedMotion]);
+  }, [activePlanet, camera, controlsRef, introComplete, isCompact, onTransitionStateChange, overviewResetKey, reducedMotion]);
 
   useFrame((_, delta) => {
     const dt = Math.min(delta, 0.05);
     const controls = controlsRef.current;
+
+    // Smooth vertical projection offset on mobile/tablet so planets sit dead-center
+    // in the open sky above the bottom story card while still orbiting around their true center
+    if (camera instanceof THREE.PerspectiveCamera && size.width > 0 && size.height > 0) {
+      const targetFraction =
+        isCompact && activePlanet && !isSheetMinimized ? (isMobile ? 0.21 : 0.2) : 0;
+
+      if (reducedMotion) {
+        viewOffsetFractionRef.current = targetFraction;
+      } else {
+        const blend = 1 - Math.exp(-dt * 5.2);
+        viewOffsetFractionRef.current +=
+          (targetFraction - viewOffsetFractionRef.current) * blend;
+        if (Math.abs(targetFraction - viewOffsetFractionRef.current) < 0.0006) {
+          viewOffsetFractionRef.current = targetFraction;
+        }
+      }
+
+      const nextOffsetY = viewOffsetFractionRef.current * size.height;
+      const last = appliedViewOffsetRef.current;
+
+      if (Math.abs(nextOffsetY) < 0.25) {
+        if (last.active) {
+          camera.clearViewOffset();
+          last.active = false;
+          last.offsetY = 0;
+          last.w = size.width;
+          last.h = size.height;
+        }
+      } else if (
+        !last.active ||
+        last.w !== size.width ||
+        last.h !== size.height ||
+        Math.abs(last.offsetY - nextOffsetY) >= 0.25
+      ) {
+        camera.setViewOffset(size.width, size.height, 0, nextOffsetY, size.width, size.height);
+        last.active = true;
+        last.offsetY = nextOffsetY;
+        last.w = size.width;
+        last.h = size.height;
+      }
+    }
 
     const overviewPosTuple = isCompact
       ? overviewCamera.mobilePosition
@@ -175,10 +273,15 @@ export function useCameraTransition({
     if (activePlanet) {
       const liveBodyPos =
         bodyPositionsRef.current[activePlanet.id] ?? new THREE.Vector3(activePlanet.orbitRadius, 0, 0);
+      const viewportAspect = size.height > 0 ? size.width / size.height : 1;
+      const fovDeg =
+        camera instanceof THREE.PerspectiveCamera ? camera.fov : overviewCamera.fov;
       computePlanetFraming(
         activePlanet,
         liveBodyPos,
         isCompact,
+        viewportAspect,
+        fovDeg,
         desiredPosRef.current,
         desiredTargetRef.current,
       );
